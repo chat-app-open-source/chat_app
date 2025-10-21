@@ -1,0 +1,5 @@
+{
+  "FLAVOR": "prod",
+  "APP_NAME": "Chat App",
+  "ENABLE_LOGGING": false
+}

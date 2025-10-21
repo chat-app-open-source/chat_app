@@ -1,0 +1,75 @@
+# Attendance Tracker
+
+## Tech Stack
+
+- **Flutter**: 3.27.4
+- **Architecture**: MVVM + Repository
+- **State Management**: Riverpod, FlutterHooks, HooksRiverpod
+- **JSON Serialization**: Freezed
+- **Navigation**: GoRouter
+- **Backend**: NodeJS
+- **Logging**: Logger (for dev)
+- **Version Management**: FVM (Flutter Version Management)
+- **Other Dependencies**: ConnectivityPlus, Hive (for offline storage) etc...
+
+## Flutter Version
+
+Flutter **3.27.4**
+
+## FVM Setup
+
+Flutter Version Management ([FVM](https://fvm.app/)) is used for version control.
+Guide: [FVM Installation](https://github.com/DevIdol/flutter_guide/blob/main/docs/details/02_fvm.md)
+
+### Install Project Version
+
+```bash
+fvm install 3.27.4
+```
+
+### Use Project Version
+
+```bash
+fvm use 3.27.4
+
+fvm flutter pub get
+
+# to add dependencies (Eg: fvm flutter pub add logger)
+fvm flutter pub add <package_name>
+```
+
+### Launching the app
+
+```bash
+#dev
+fvm flutter run --dart-define-from-file=config.dev.json
+
+#prod
+fvm flutter run --dart-define-from-file=config.prod.json
+```
+
+### Build the app(apk)
+
+```bash
+#prod
+fvm flutter build apk --dart-define-from-file=config.prod.json
+```
+
+## build runnder
+
+```bash
+#freezed
+fvm dart run build_runner build --delete-conflicting-outputs
+
+#reverpod
+dart run build_runner watch
+or
+dart run build_runner watch -d
+
+# slang (i18n)
+dart run slang
+or
+dart run build_runner build -d
+```
+
+---
