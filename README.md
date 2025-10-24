@@ -1,4 +1,4 @@
-# Attendance Tracker
+# Chat App
 
 ## Tech Stack
 

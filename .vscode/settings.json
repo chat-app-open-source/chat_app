@@ -23,7 +23,7 @@
     "*.dart": "$(capture).g.dart, $(capture).freezed.dart, $(capture).test.dart",
     "firebase.json": "firebase.rules, firebase.indexes.json",
     "en.i18n.json": "*strings_en.g.dart",
-    "mm.i18n.json": "*strings_mm.g.dart"
+    "my.i18n.json": "*strings_my.g.dart"
   },
   "[json]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -41,9 +41,7 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "dart.lineLength": 80,
-  "editor.rulers": [
-    80
-  ],
+  "editor.rulers": [80],
   "dart.renameFilesWithClasses": "prompt",
   "files.exclude": {
     "**/*.g.dart": false,
@@ -64,17 +62,11 @@
     "editor.codeLens": true,
     "editor.formatOnSave": true,
     "editor.formatOnType": true,
-    "editor.rulers": [
-      80
-    ],
+    "editor.rulers": [80],
     "editor.suggestOnTriggerCharacters": true,
     "editor.tabSize": 2
   },
-  "dart.cliAdditionalArgs": [
-    "format",
-    "--line-length",
-    "80"
-  ],
+  "dart.cliAdditionalArgs": ["format", "--line-length", "80"],
   "java.configuration.updateBuildConfiguration": "interactive",
-  "dart.flutterSdkPath": ".fvm/versions/3.35.6"
+  "dart.flutterSdkPath": ".fvm/versions/3.27.4"
 }
