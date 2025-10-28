@@ -19,16 +19,35 @@
     "title": "Join Chat App",
     "subtitle": "Create your account",
     "name": "Full Name",
+    "firstName": "First Name",
+    "lastName": "Last Name",
     "email": "Email",
     "password": "Password",
     "confirmPassword": "Confirm Password",
+    "username": "Username",
+    "phoneNumber": "Phone Number",
+    "dateOfBirth": "Date of Birth",
+    "gender": "Gender",
+    "country": "Country",
+    "language": "Language",
     "haveAccount": "Have an account?",
     "signIn": "Sign In",
     "fail": "Signup failed",
     "success": "Signup successful!",
     "agreeTerms": "I agree to the Terms and Conditions",
     "termsAndPrivacy": "Terms of Service and Privacy Policy",
-    "agreeTermsRequired": "Please agree to the terms and conditions"
+    "agreeTermsRequired": "Please agree to the terms and conditions",
+    "step": "Step $current of $total",
+    "basicInfo": "Basic Information",
+    "accountInfo": "Account Information",
+    "personalInfo": "Personal Information",
+    "profileInfo": "Profile Information",
+    "finalStep": "Final Step",
+    "next": "Next",
+    "previous": "Back",
+    "createAccount": "Create Account",
+    "almostThere": "Almost there!",
+    "completeProfile": "Complete your profile"
   },
   "settings": {
     "title": "Settings",
@@ -53,7 +72,12 @@
     "passwordSpecialChar": "Need special character",
     "passwordMismatch": "Passwords don't match",
     "nameMinLength": "Min 2 characters",
-    "nameInvalid": "Invalid name"
+    "nameInvalid": "Invalid name",
+    "usernameMinLength": "Min 3 characters",
+    "usernameMaxLength": "Max 20 characters",
+    "usernameInvalid": "Invalid username",
+    "phoneInvalid": "Invalid phone number",
+    "dateInvalid": "Invalid date"
   },
   "common": {
     "submit": "Continue",
@@ -80,6 +104,10 @@
     "read": "Read",
     "unread": "Unread",
     "today": "Today",
-    "yesterday": "Yesterday"
+    "yesterday": "Yesterday",
+    "select": "Select",
+    "male": "Male",
+    "female": "Female",
+    "other": "Other"
   }
 }

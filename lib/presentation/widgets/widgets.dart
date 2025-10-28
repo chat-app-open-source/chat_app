@@ -4,3 +4,4 @@ export './form/form.dart';
 export './language_switcher.dart';
 export './settings_bottom_sheet.dart';
 export './settings_selection_menu.dart';
+export './step_indicator.dart';

@@ -12,7 +12,10 @@ class LoadingScreen extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
-      body: CustomLoadingIndicator(withScaffold: true, size: 0.6),
+      body: CustomLoadingIndicator(
+        withScaffold: false,
+        size: 0.6,
+      ),
     );
   }
 }

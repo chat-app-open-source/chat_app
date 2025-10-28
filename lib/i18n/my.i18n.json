@@ -19,16 +19,35 @@
     "title": "ချက်အက်ပ် သို့ ဝင်ပါ",
     "subtitle": "အကောင့်အသစ်ဖွင့်ပါ",
     "name": "အမည်",
+    "firstName": "အမည်ရင်း",
+    "lastName": "အမည်ချင်း",
     "email": "အီးမေးလ်",
     "password": "စကားဝှက်",
     "confirmPassword": "စကားဝှက် ထပ်ရိုက်ပါ",
+    "username": "အသုံးပြုသူအမည်",
+    "phoneNumber": "ဖုန်းနံပါတ်",
+    "dateOfBirth": "မွေးသက္ကရာဇ်",
+    "gender": "လိင်",
+    "country": "နိုင်ငံ",
+    "language": "ဘာသာစကား",
     "haveAccount": "အကောင့်ရှိပြီးသားလား?",
     "signIn": "ဝင်မယ်",
     "fail": "အကောင့်ဖွင့်မှု မအောင်မြင်ပါ",
     "success": "အကောင့်ဖွင့်မှု အောင်မြင်ပါပြီ!",
     "agreeTerms": "I agree to the Terms and Conditions",
     "termsAndPrivacy": "Terms of Service and Privacy Policy",
-    "agreeTermsRequired": "Please agree to the terms and conditions"
+    "agreeTermsRequired": "Please agree to the terms and conditions",
+    "step": "အဆင့် $current / $total",
+    "basicInfo": "အခြေခံအချက်အလက်",
+    "accountInfo": "အကောင့်အချက်အလက်",
+    "personalInfo": "ကိုယ်ရေးကိုယ်တာအချက်အလက်",
+    "profileInfo": "ပရိုဖိုင်းအချက်အလက်",
+    "finalStep": "နောက်ဆုံးအဆင့်",
+    "next": "နောက်တစ်ဆင့်",
+    "previous": "နောက်သို့",
+    "createAccount": "အကောင့်ဖွင့်မည်",
+    "almostThere": "နီးစပ်ပြီ!",
+    "completeProfile": "သင့်ပရိုဖိုင်းကိုပြီးပါစေ"
   },
   "settings": {
     "title": "ဆက်တင်များ",
@@ -53,7 +72,12 @@
     "passwordSpecialChar": "အထူးစာလုံး ပါရပါမည်",
     "passwordMismatch": "စကားဝှက်များ မတူပါ",
     "nameMinLength": "အနည်းဆုံး ၂ လုံး",
-    "nameInvalid": "အမည် မှားနေပါသည်"
+    "nameInvalid": "အမည် မှားနေပါသည်",
+    "usernameMinLength": "အနည်းဆုံး ၃ လုံး",
+    "usernameMaxLength": "အများဆုံး ၂၀ လုံး",
+    "usernameInvalid": "အသုံးပြုသူအမည် မှားနေပါသည်",
+    "phoneInvalid": "ဖုန်းနံပါတ် မှားနေပါသည်",
+    "dateInvalid": "ရက်စွဲ မှားနေပါသည်"
   },
   "common": {
     "submit": "ဆက်လက်ရန်",
@@ -80,6 +104,10 @@
     "read": "ဖတ်ပြီး",
     "unread": "မဖတ်ရသေး",
     "today": "ယနေ့",
-    "yesterday": "မနေ့က"
+    "yesterday": "မနေ့က",
+    "select": "ရွေးချယ်ပါ",
+    "male": "ကျား",
+    "female": "မ",
+    "other": "အခြား"
   }
 }

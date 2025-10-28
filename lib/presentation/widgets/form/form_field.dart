@@ -25,6 +25,7 @@ class CustomTextField extends HookWidget {
   final FocusNode? focusNode;
   final bool showClearIcon;
   final VoidCallback? onSuffixTap;
+  final bool autofocus; // Added autofocus parameter
 
   const CustomTextField({
     super.key,
@@ -48,6 +49,7 @@ class CustomTextField extends HookWidget {
     this.focusNode,
     this.showClearIcon = false,
     this.onSuffixTap,
+    this.autofocus = false, // Default to false
   });
 
   @override
@@ -59,6 +61,10 @@ class CustomTextField extends HookWidget {
     final scale = AppTheme.getScaleFactor(context);
     final isFocused = useState<bool>(false);
     final validationError = useState<String?>(null);
+
+    // Create a local focus node to avoid the parent-child issue
+    final localFocusNode = useMemoized(() => focusNode ?? FocusNode());
+
     Widget? buildSuffixIcon() {
       final isEmpty = ctrl.text.isEmpty;
 
@@ -223,7 +229,7 @@ class CustomTextField extends HookWidget {
       },
       child: TextFormField(
         controller: ctrl,
-        focusNode: focusNode,
+        focusNode: localFocusNode, // Use local focus node
         autocorrect: !isPassword,
         enableSuggestions: !isPassword,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -252,6 +258,7 @@ class CustomTextField extends HookWidget {
         enabled: enabled,
         mouseCursor:
             enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
+        autofocus: autofocus, // Added autofocus parameter
       ),
     );
   }

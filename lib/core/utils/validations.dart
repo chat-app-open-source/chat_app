@@ -1,16 +1,13 @@
 import 'package:chat_app/i18n/strings.g.dart';
 
 class Validations {
-  // Regex patterns
   static final RegExp emailRegex = RegExp(
     r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
   );
   static final RegExp nameRegex = RegExp(r'^[a-zA-Z\s]+$');
-  static final RegExp passwordRegex = RegExp(
-    r'^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$',
-  );
+  static final RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_]{3,20}$');
+  static final RegExp phoneRegex = RegExp(r'^\+?[0-9]{8,15}$');
 
-  // Validation methods
   static String? validateEmail(String? value, Translations t) {
     if (value == null || value.isEmpty) {
       return t.validation.required;
@@ -30,6 +27,32 @@ class Validations {
     }
     if (!nameRegex.hasMatch(value)) {
       return t.validation.nameInvalid;
+    }
+    return null;
+  }
+
+  static String? validateUsername(String? value, Translations t) {
+    if (value == null || value.isEmpty) {
+      return t.validation.required;
+    }
+    if (value.length < 3) {
+      return t.validation.usernameMinLength;
+    }
+    if (value.length > 20) {
+      return t.validation.usernameMaxLength;
+    }
+    if (!usernameRegex.hasMatch(value)) {
+      return t.validation.usernameInvalid;
+    }
+    return null;
+  }
+
+  static String? validatePhoneNumber(String? value, Translations t) {
+    if (value == null || value.isEmpty) {
+      return null; // Phone number is optional
+    }
+    if (!phoneRegex.hasMatch(value)) {
+      return t.validation.phoneInvalid;
     }
     return null;
   }
@@ -66,6 +89,13 @@ class Validations {
     }
     if (value != password) {
       return t.validation.passwordMismatch;
+    }
+    return null;
+  }
+
+  static String? validateDate(String? value, Translations t) {
+    if (value == null || value.isEmpty) {
+      return t.validation.required;
     }
     return null;
   }

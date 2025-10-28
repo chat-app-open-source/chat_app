@@ -1,3 +1,4 @@
+// custom_loading.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
@@ -12,7 +13,7 @@ class CustomLoadingIndicator extends HookWidget {
   const CustomLoadingIndicator({
     super.key,
     this.backgroundColor,
-    this.withScaffold = true,
+    this.withScaffold = false, // Changed default to false
     this.size = 1.0,
     this.color,
   });
@@ -22,14 +23,23 @@ class CustomLoadingIndicator extends HookWidget {
     final theme = Theme.of(context);
     final scale = AppTheme.getScaleFactor(context) * size;
 
-    final content = Container(
-      color: backgroundColor ?? theme.scaffoldBackgroundColor,
-      child: Center(
-        child: _SimpleCircleLoading(scale: scale, color: color),
-      ),
+    final loadingContent = Center(
+      child: _SimpleCircleLoading(scale: scale, color: color),
     );
 
-    return withScaffold ? Scaffold(body: content) : content;
+    // If withScaffold is true, wrap with Scaffold
+    if (withScaffold) {
+      return Scaffold(
+        backgroundColor: backgroundColor ?? theme.scaffoldBackgroundColor,
+        body: loadingContent,
+      );
+    } else {
+      // If without scaffold, just return the loading content
+      return Container(
+        color: backgroundColor ?? Colors.transparent,
+        child: loadingContent,
+      );
+    }
   }
 }
 
