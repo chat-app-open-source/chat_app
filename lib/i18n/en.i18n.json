@@ -1,6 +1,13 @@
 {
   "appName": "Chat App",
   "welcome": "Hello $name!",
+  "home": {
+    "welcomeMessage": "Welcome back! Ready to chat?",
+    "quickActions": "Quick Actions",
+    "newChat": "New Chat",
+    "search": "Search",
+    "settings": "Settings"
+  },
   "login": {
     "btnName": "Sign In",
     "title": "Welcome Back",
@@ -108,6 +115,22 @@
     "select": "Select",
     "male": "Male",
     "female": "Female",
-    "other": "Other"
+    "other": "Other",
+    "verify": "Verify",
+    "logout": "Logout",
+    "logoutConfirm": "Are you sure you want to logout?",
+    "logoutSuccess": "Logged out successfully"
+  },
+  "otp": {
+    "title": "Verify Your Email",
+    "subtitle": "We sent a verification code to",
+    "enterCode": "Enter Verification Code",
+    "verify": "Verify",
+    "resend": "Resend Code",
+    "resendIn": "Resend in",
+    "didNotReceive": "Didn't receive the code?",
+    "invalidCode": "Please enter a valid 6-digit code",
+    "success": "Email verified successfully!",
+    "backToSignup": "Back to Sign Up"
   }
 }

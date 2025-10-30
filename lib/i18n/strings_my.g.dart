@@ -10,7 +10,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsMy extends Translations {
+class TranslationsMy implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsMy({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -20,9 +20,7 @@ class TranslationsMy extends Translations {
 		    overrides: overrides ?? {},
 		    cardinalResolver: cardinalResolver,
 		    ordinalResolver: ordinalResolver,
-		  ),
-		  super(cardinalResolver: cardinalResolver, ordinalResolver: ordinalResolver) {
-		super.$meta.setFlatMapFunction($meta.getTranslation); // copy base translations to super.$meta
+		  ) {
 		$meta.setFlatMapFunction(_flatMapFunction);
 	}
 
@@ -30,7 +28,7 @@ class TranslationsMy extends Translations {
 	@override final TranslationMetadata<AppLocale, Translations> $meta;
 
 	/// Access flat map
-	@override dynamic operator[](String key) => $meta.getTranslation(key) ?? super.$meta.getTranslation(key);
+	@override dynamic operator[](String key) => $meta.getTranslation(key);
 
 	late final TranslationsMy _root = this; // ignore: unused_field
 
@@ -40,16 +38,32 @@ class TranslationsMy extends Translations {
 	// Translations
 	@override String get appName => 'ချက်အက်ပ်';
 	@override String welcome({required Object name}) => 'မင်္ဂလာပါ ${name}!';
+	@override late final _TranslationsHomeMy home = _TranslationsHomeMy._(_root);
 	@override late final _TranslationsLoginMy login = _TranslationsLoginMy._(_root);
 	@override late final _TranslationsSignupMy signup = _TranslationsSignupMy._(_root);
 	@override late final _TranslationsSettingsMy settings = _TranslationsSettingsMy._(_root);
 	@override late final _TranslationsValidationMy validation = _TranslationsValidationMy._(_root);
 	@override late final _TranslationsCommonMy common = _TranslationsCommonMy._(_root);
+	@override late final _TranslationsOtpMy otp = _TranslationsOtpMy._(_root);
+}
+
+// Path: home
+class _TranslationsHomeMy implements TranslationsHomeEn {
+	_TranslationsHomeMy._(this._root);
+
+	final TranslationsMy _root; // ignore: unused_field
+
+	// Translations
+	@override String get welcomeMessage => 'ပြန်လည်ကြိုဆို! ချက်တွေ စလို့ရပြီ!';
+	@override String get quickActions => 'လျင်မြန်ဆော့ခ်များ';
+	@override String get newChat => 'ချက်အသစ်';
+	@override String get search => 'ရှာ';
+	@override String get settings => 'ဆက်တင်';
 }
 
 // Path: login
-class _TranslationsLoginMy extends TranslationsLoginEn {
-	_TranslationsLoginMy._(TranslationsMy root) : this._root = root, super.internal(root);
+class _TranslationsLoginMy implements TranslationsLoginEn {
+	_TranslationsLoginMy._(this._root);
 
 	final TranslationsMy _root; // ignore: unused_field
 
@@ -68,8 +82,8 @@ class _TranslationsLoginMy extends TranslationsLoginEn {
 }
 
 // Path: signup
-class _TranslationsSignupMy extends TranslationsSignupEn {
-	_TranslationsSignupMy._(TranslationsMy root) : this._root = root, super.internal(root);
+class _TranslationsSignupMy implements TranslationsSignupEn {
+	_TranslationsSignupMy._(this._root);
 
 	final TranslationsMy _root; // ignore: unused_field
 
@@ -110,8 +124,8 @@ class _TranslationsSignupMy extends TranslationsSignupEn {
 }
 
 // Path: settings
-class _TranslationsSettingsMy extends TranslationsSettingsEn {
-	_TranslationsSettingsMy._(TranslationsMy root) : this._root = root, super.internal(root);
+class _TranslationsSettingsMy implements TranslationsSettingsEn {
+	_TranslationsSettingsMy._(this._root);
 
 	final TranslationsMy _root; // ignore: unused_field
 
@@ -130,8 +144,8 @@ class _TranslationsSettingsMy extends TranslationsSettingsEn {
 }
 
 // Path: validation
-class _TranslationsValidationMy extends TranslationsValidationEn {
-	_TranslationsValidationMy._(TranslationsMy root) : this._root = root, super.internal(root);
+class _TranslationsValidationMy implements TranslationsValidationEn {
+	_TranslationsValidationMy._(this._root);
 
 	final TranslationsMy _root; // ignore: unused_field
 
@@ -154,8 +168,8 @@ class _TranslationsValidationMy extends TranslationsValidationEn {
 }
 
 // Path: common
-class _TranslationsCommonMy extends TranslationsCommonEn {
-	_TranslationsCommonMy._(TranslationsMy root) : this._root = root, super.internal(root);
+class _TranslationsCommonMy implements TranslationsCommonEn {
+	_TranslationsCommonMy._(this._root);
 
 	final TranslationsMy _root; // ignore: unused_field
 
@@ -189,6 +203,29 @@ class _TranslationsCommonMy extends TranslationsCommonEn {
 	@override String get male => 'ကျား';
 	@override String get female => 'မ';
 	@override String get other => 'အခြား';
+	@override String get verify => 'အတည်ပြုမည်';
+	@override String get logout => 'ထွက်မည်';
+	@override String get logoutConfirm => 'ထွက်ရန်သေချာပါသလား?';
+	@override String get logoutSuccess => 'ထွက်ပြီးပါပြီ';
+}
+
+// Path: otp
+class _TranslationsOtpMy implements TranslationsOtpEn {
+	_TranslationsOtpMy._(this._root);
+
+	final TranslationsMy _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'သင့်အီးမေးလ်ကို အတည်ပြုပါ';
+	@override String get subtitle => 'အတည်ပြုကုဒ်ကို ပို့ပေးထားပါသည်';
+	@override String get enterCode => 'အတည်ပြုကုဒ် ရိုက်ထည့်ပါ';
+	@override String get verify => 'အတည်ပြုမည်';
+	@override String get resend => 'ကုဒ်ပြန်ပို့မည်';
+	@override String get resendIn => 'ပြန်ပို့ရန်';
+	@override String get didNotReceive => 'ကုဒ်မရရှိဘူးလား?';
+	@override String get invalidCode => 'အတည်ပြုကုဒ် ၆ လုံး ရိုက်ထည့်ပါ';
+	@override String get success => 'အီးမေးလ် အတည်ပြုပြီးပါပြီ!';
+	@override String get backToSignup => 'အကောင့်ဖွင့်ရန် ပြန်သွားမည်';
 }
 
 /// The flat map containing all translations for locale <my>.
@@ -207,6 +244,11 @@ extension on TranslationsMy {
 		final map = <String, dynamic>{};
 		map['appName'] = 'ချက်အက်ပ်';
 		map['welcome'] = ({required Object name}) => 'မင်္ဂလာပါ ${name}!';
+		map['home.welcomeMessage'] = 'ပြန်လည်ကြိုဆို! ချက်တွေ စလို့ရပြီ!';
+		map['home.quickActions'] = 'လျင်မြန်ဆော့ခ်များ';
+		map['home.newChat'] = 'ချက်အသစ်';
+		map['home.search'] = 'ရှာ';
+		map['home.settings'] = 'ဆက်တင်';
 		map['login.btnName'] = 'ဝင်မယ်';
 		map['login.title'] = 'ပြန်လည်ကြိုဆိုပါတယ်';
 		map['login.subtitle'] = 'ဆက်သွယ်ရန် ဝင်ပါ';
@@ -306,6 +348,20 @@ extension on TranslationsMy {
 		map['common.male'] = 'ကျား';
 		map['common.female'] = 'မ';
 		map['common.other'] = 'အခြား';
+		map['common.verify'] = 'အတည်ပြုမည်';
+		map['common.logout'] = 'ထွက်မည်';
+		map['common.logoutConfirm'] = 'ထွက်ရန်သေချာပါသလား?';
+		map['common.logoutSuccess'] = 'ထွက်ပြီးပါပြီ';
+		map['otp.title'] = 'သင့်အီးမေးလ်ကို အတည်ပြုပါ';
+		map['otp.subtitle'] = 'အတည်ပြုကုဒ်ကို ပို့ပေးထားပါသည်';
+		map['otp.enterCode'] = 'အတည်ပြုကုဒ် ရိုက်ထည့်ပါ';
+		map['otp.verify'] = 'အတည်ပြုမည်';
+		map['otp.resend'] = 'ကုဒ်ပြန်ပို့မည်';
+		map['otp.resendIn'] = 'ပြန်ပို့ရန်';
+		map['otp.didNotReceive'] = 'ကုဒ်မရရှိဘူးလား?';
+		map['otp.invalidCode'] = 'အတည်ပြုကုဒ် ၆ လုံး ရိုက်ထည့်ပါ';
+		map['otp.success'] = 'အီးမေးလ် အတည်ပြုပြီးပါပြီ!';
+		map['otp.backToSignup'] = 'အကောင့်ဖွင့်ရန် ပြန်သွားမည်';
 
 		_map = map;
 		return map;

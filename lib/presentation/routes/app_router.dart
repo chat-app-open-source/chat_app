@@ -11,11 +11,16 @@ class AppRouter {
       WidgetRef ref, GlobalKey<NavigatorState> navigatorKey) {
     return GoRouter(
       navigatorKey: navigatorKey,
-      initialLocation: RoutePaths.login,
-      redirect: (context, state) async {
+      initialLocation: RoutePaths.authWrapper,
+      redirect: (context, state) {
         return null;
       },
       routes: [
+        GoRoute(
+          path: RoutePaths.authWrapper,
+          name: RouteNames.authWrapper,
+          builder: (context, state) => const AuthWrapper(),
+        ),
         GoRoute(
           path: RoutePaths.login,
           name: RouteNames.login,
@@ -45,11 +50,29 @@ class AppRouter {
           ),
         ),
         GoRoute(
+          path: RoutePaths.otp,
+          name: RouteNames.otp,
+          pageBuilder: (context, state) => CustomTransitionPage(
+            key: state.pageKey,
+            child: const OTPScreen(),
+            transitionsBuilder:
+                (context, animation, secondaryAnimation, child) =>
+                    SlideTransition(
+              position: Tween<Offset>(
+                begin: const Offset(1, 0),
+                end: Offset.zero,
+              ).animate(animation),
+              child: child,
+            ),
+          ),
+        ),
+        GoRoute(
           path: RoutePaths.forgotPassword,
           name: RouteNames.forgotPassword,
           pageBuilder: (context, state) => CustomTransitionPage(
             key: state.pageKey,
-            child: const HomeScreen(),
+            child:
+                const HomeScreen(), // This should probably be ForgotPasswordScreen
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) =>
                     SlideTransition(

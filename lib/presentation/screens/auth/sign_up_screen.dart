@@ -4,10 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/theme/theme.dart';
-import '../../../core/utils/utils.dart';
 import '../../../i18n/strings.g.dart';
+import '../../../providers/providers.dart';
 import '../../routes/routes.dart';
 import '../../widgets/widgets.dart';
+import 'widgets/account_info_step.dart';
+import 'widgets/basic_info_step.dart';
+import 'widgets/personal_info_step.dart';
+import 'widgets/terms_step.dart';
 
 class SignUpScreen extends HookConsumerWidget {
   const SignUpScreen({super.key});
@@ -24,21 +28,6 @@ class SignUpScreen extends HookConsumerWidget {
         showLanguage: false,
       ),
     );
-  }
-
-  String _getStepErrorMessage(int step, Translations t) {
-    switch (step) {
-      case 0:
-        return '${t.signup.firstName} ${t.validation.required.toLowerCase()} ${t.signup.lastName} ${t.validation.required.toLowerCase()}';
-      case 1:
-        return '${t.signup.email} ${t.validation.required.toLowerCase()} ${t.signup.password} ${t.validation.required.toLowerCase()}';
-      case 2:
-        return '${t.signup.username} ${t.validation.required.toLowerCase()} ${t.signup.dateOfBirth} ${t.validation.required.toLowerCase()} ${t.signup.gender} ${t.validation.required.toLowerCase()}';
-      case 3:
-        return t.signup.agreeTermsRequired;
-      default:
-        return t.validation.required;
-    }
   }
 
   @override
@@ -59,26 +48,20 @@ class SignUpScreen extends HookConsumerWidget {
     final isScrolled = useState(false);
     final sigmaValue = useState<double>(1.0);
 
-    // Multi-step form state
-    final currentStep = useState(0);
-    final totalSteps = 4;
-    final formKey = useMemoized(() => GlobalKey<FormState>());
-    final stepValidation = useState<List<bool>>(List.filled(totalSteps, false));
+    final signupState = ref.watch(signupNotifierProvider);
+    final signupNotifier = ref.read(signupNotifierProvider.notifier);
+    final otpNotifier = ref.read(oTPNotifierProvider.notifier);
 
-    // Form controllers
-    final firstNameController = useTextEditingController();
-    final lastNameController = useTextEditingController();
-    final emailController = useTextEditingController();
-    final passwordController = useTextEditingController();
-    final confirmPasswordController = useTextEditingController();
-    final usernameController = useTextEditingController();
-    final phoneNumberController = useTextEditingController();
+    // Use a flag to track if we should navigate to OTP
+    final shouldNavigateToOTP = useState(false);
 
-    // Other form state
-    final selectedGender = useState<String?>(null);
-    final selectedDate = useState<DateTime?>(null);
-    final agreedToTerms = useState(false);
-    final isLoading = useState(false);
+    // Form keys for each step to enable validation (only for steps 0-2)
+    final formKeys = useMemoized(() => [
+          GlobalKey<FormState>(), // Step 0: Basic Info
+          GlobalKey<FormState>(), // Step 1: Account Info
+          GlobalKey<FormState>(), // Step 2: Personal Info
+          // Step 3: Terms & Conditions doesn't need a form key
+        ]);
 
     // Step titles
     final stepTitles = [
@@ -88,87 +71,101 @@ class SignUpScreen extends HookConsumerWidget {
       t.signup.finalStep,
     ];
 
-    // Auto-generate username from first and last name
+    // Handle successful signup - navigate to OTP screen
     useEffect(() {
-      void generateUsername() {
-        final firstName = firstNameController.text.trim();
-        final lastName = lastNameController.text.trim();
+      if (shouldNavigateToOTP.value) {
+        shouldNavigateToOTP.value = false;
 
-        if (firstName.isNotEmpty && lastName.isNotEmpty) {
-          final username =
-              '${firstName.toLowerCase()}.${lastName.toLowerCase()}'
-                  .replaceAll(RegExp(r'[^a-z0-9.]'), '');
-          usernameController.text = username;
-        }
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          try {
+            // Initialize OTP screen with signup data
+            final signupData = signupNotifier.getSignupDataForOTP();
+            otpNotifier.initializeOTP(
+              email: signupData['email'],
+              password: signupData['password'],
+              deviceTokens: signupData['deviceTokens'],
+            );
+
+            // Navigate to OTP screen
+            context.push(RoutePaths.otp);
+          } catch (error) {
+            // Handle navigation errors gracefully
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('Failed to navigate to OTP screen'),
+                backgroundColor: AppColors.error,
+              ),
+            );
+          }
+        });
       }
+      return null;
+    }, [shouldNavigateToOTP.value]);
 
-      firstNameController.addListener(generateUsername);
-      lastNameController.addListener(generateUsername);
-
-      return () {
-        firstNameController.removeListener(generateUsername);
-        lastNameController.removeListener(generateUsername);
-      };
-    }, []);
-
-    Future<void> onSubmit() async {
-      if (!formKey.currentState!.validate()) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(t.signup.fail)),
-        );
-        return;
+    // Handle errors
+    useEffect(() {
+      if (signupState.error != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(signupState.error!),
+              backgroundColor: AppColors.error,
+              duration: const Duration(seconds: 3),
+            ),
+          );
+        });
       }
-
-      if (!agreedToTerms.value) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(t.signup.agreeTermsRequired)),
-        );
-        return;
-      }
-
-      isLoading.value = true;
-      await Future.delayed(const Duration(seconds: 2));
-      isLoading.value = false;
-
-      if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(t.signup.success),
-          backgroundColor: AppColors.success,
-        ),
-      );
-      context.go(RoutePaths.homePath);
-    }
-
-    void validateCurrentStep() {
-      final isValid = formKey.currentState!.validate();
-      stepValidation.value = List.from(stepValidation.value)
-        ..[currentStep.value] = isValid;
-    }
+      return null;
+    }, [signupState.error]);
 
     void nextStep() {
-      validateCurrentStep();
+      final currentStep = signupState.currentStep;
 
-      if (stepValidation.value[currentStep.value]) {
-        if (currentStep.value < totalSteps - 1) {
-          currentStep.value++;
-        } else {
-          onSubmit();
+      // For steps 0-2, validate the form
+      if (currentStep <= 2) {
+        final currentFormKey = formKeys[currentStep];
+        if (currentFormKey.currentState?.validate() != true) {
+          return; // Form validation will show errors below fields
         }
-      } else {
+      }
+
+      signupNotifier.nextStep();
+    }
+
+    void previousStep() {
+      signupNotifier.previousStep();
+    }
+
+    // Modified submit handler that doesn't trigger navigation immediately
+    Future<void> handleSubmit() async {
+      // For final step (Terms & Conditions), only check terms agreement
+      if (!signupState.agreedToTerms) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(_getStepErrorMessage(currentStep.value, t)),
+            content: Text(t.signup.agreeTermsRequired),
             backgroundColor: AppColors.error,
             duration: const Duration(seconds: 2),
           ),
         );
+        return;
       }
-    }
 
-    void previousStep() {
-      if (currentStep.value > 0) {
-        currentStep.value--;
+      if (signupState.request == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Please complete all steps'),
+            backgroundColor: AppColors.error,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+        return;
+      }
+
+      await signupNotifier.submitSignup();
+
+      // Only navigate if there's no error and we're not loading
+      if (!signupState.isLoading && signupState.error == null) {
+        shouldNavigateToOTP.value = true;
       }
     }
 
@@ -177,7 +174,7 @@ class SignUpScreen extends HookConsumerWidget {
         t.signup.basicInfo,
         t.signup.accountInfo,
         t.signup.personalInfo,
-        currentStep.value == totalSteps - 1
+        signupState.currentStep == 3
             ? t.signup.almostThere
             : t.signup.completeProfile,
       ];
@@ -185,14 +182,14 @@ class SignUpScreen extends HookConsumerWidget {
       return Column(
         children: [
           Text(
-            titles[currentStep.value],
+            titles[signupState.currentStep],
             style: theme.textTheme.headlineSmall?.copyWith(
               color: colors.textPrimary,
               fontWeight: FontWeight.w700,
             ),
             textAlign: TextAlign.center,
           ),
-          if (currentStep.value == totalSteps - 1) ...[
+          if (signupState.currentStep == 3) ...[
             SizedBox(height: 8 * scale),
             Text(
               t.signup.completeProfile,
@@ -206,258 +203,61 @@ class SignUpScreen extends HookConsumerWidget {
       );
     }
 
-    List<Widget> buildStepContent() {
-      switch (currentStep.value) {
-        case 0: // Basic Information
-          return [
-            CustomTextField(
-              labelText: t.signup.firstName,
-              hintText: 'John',
-              prefixIcon: Icons.person_outline,
-              validator: Validations.validateName,
-              controller: firstNameController,
-              autofocus: true,
-              onChanged: (_) => validateCurrentStep(),
-            ),
-            SizedBox(height: 20 * scale),
-            CustomTextField(
-              labelText: t.signup.lastName,
-              hintText: 'Doe',
-              prefixIcon: Icons.person_outline,
-              validator: Validations.validateName,
-              controller: lastNameController,
-              onChanged: (_) => validateCurrentStep(),
-            ),
-          ];
+    Widget buildStepContent() {
+      final request = signupState.request;
+      final currentStep = signupState.currentStep;
 
-        case 1: // Account Information
-          return [
-            CustomTextField(
-              labelText: t.signup.email,
-              hintText: 'your@email.com',
-              prefixIcon: Icons.email_outlined,
-              keyboardType: TextInputType.emailAddress,
-              validator: Validations.validateEmail,
-              controller: emailController,
-              autofocus: true,
-              onChanged: (_) => validateCurrentStep(),
+      switch (currentStep) {
+        case 0:
+          return Form(
+            key: formKeys[0],
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: SignupBasicInfoStep(
+              onInfoUpdated: signupNotifier.updateBasicInfo,
+              initialFirstName: request?.firstName,
+              initialLastName: request?.lastName,
             ),
-            SizedBox(height: 20 * scale),
-            CustomTextField(
-              labelText: t.signup.password,
-              hintText: '••••••••',
-              prefixIcon: Icons.lock_outline,
-              isPassword: true,
-              validator: Validations.validatePassword,
-              controller: passwordController,
-              onChanged: (_) => validateCurrentStep(),
+          );
+        case 1:
+          return Form(
+            key: formKeys[1],
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: SignupAccountInfoStep(
+              onInfoUpdated: signupNotifier.updateAccountInfo,
+              initialEmail: request?.email,
+              initialPassword: request?.password,
             ),
-            SizedBox(height: 20 * scale),
-            CustomTextField(
-              labelText: t.signup.confirmPassword,
-              hintText: '••••••••',
-              prefixIcon: Icons.lock_outline,
-              isPassword: true,
-              validator: (value, t) => Validations.validateConfirmPassword(
-                value,
-                passwordController.text,
-                t,
-              ),
-              controller: confirmPasswordController,
-              onChanged: (_) => validateCurrentStep(),
+          );
+        case 2:
+          return Form(
+            key: formKeys[2],
+            autovalidateMode: AutovalidateMode.onUserInteraction,
+            child: SignupPersonalInfoStep(
+              onInfoUpdated: signupNotifier.updatePersonalInfo,
+              initialDateOfBirth: signupState.request?.dateOfBirth,
+              initialGender: signupState.request?.gender,
             ),
-          ];
-
-        case 2: // Personal Information
-          return [
-            CustomTextField(
-              labelText: t.signup.username,
-              hintText: 'johndoe',
-              prefixIcon: Icons.alternate_email_rounded,
-              validator: Validations.validateUsername,
-              controller: usernameController,
-              autofocus: true,
-              onChanged: (_) => validateCurrentStep(),
-            ),
-            SizedBox(height: 20 * scale),
-            CustomTextField(
-              labelText: t.signup.phoneNumber,
-              hintText: '+959123456789',
-              prefixIcon: Icons.phone_outlined,
-              keyboardType: TextInputType.phone,
-              validator: Validations.validatePhoneNumber,
-              controller: phoneNumberController,
-            ),
-            SizedBox(height: 20 * scale),
-            CustomDateField(
-              labelText: t.signup.dateOfBirth,
-              hintText: 'DD/MM/YYYY',
-              selectedDate: selectedDate.value,
-              onDateSelected: (date) {
-                selectedDate.value = date;
-                validateCurrentStep();
-              },
-              validator: (value) {
-                if (value == null) {
-                  return t.validation.required;
-                }
-                return null;
-              },
-            ),
-            SizedBox(height: 20 * scale),
-            CustomDropdownField<String>(
-              labelText: t.signup.gender,
-              hintText: t.common.select,
-              prefixIcon: Icons.person_outline,
-              value: selectedGender.value,
-              items: [
-                DropdownMenuItem(
-                  value: 'male',
-                  child: Text(t.common.male),
-                ),
-                DropdownMenuItem(
-                  value: 'female',
-                  child: Text(t.common.female),
-                ),
-                DropdownMenuItem(
-                  value: 'other',
-                  child: Text(t.common.other),
-                ),
-              ],
-              onChanged: (value) {
-                selectedGender.value = value;
-                validateCurrentStep();
-              },
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return t.validation.required;
-                }
-                return null;
-              },
-            ),
-          ];
-
-        case 3: // Final Step - Terms & Conditions
-          return [
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 8 * scale,
-                vertical: 8 * scale,
-              ),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 20 * scale,
-                    height: 20 * scale,
-                    child: Material(
-                      color: Colors.transparent,
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(6),
-                        onTap: () {
-                          agreedToTerms.value = !agreedToTerms.value;
-                        },
-                        child: Container(
-                          width: 16 * scale,
-                          height: 16 * scale,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color: agreedToTerms.value
-                                  ? colors.primary
-                                  : colors.textSecondary,
-                              width: 2,
-                            ),
-                            color: agreedToTerms.value
-                                ? colors.primary
-                                : Colors.transparent,
-                          ),
-                          child: agreedToTerms.value
-                              ? Icon(
-                                  Icons.check_rounded,
-                                  size: 16 * scale,
-                                  color: colors.surface,
-                                )
-                              : null,
-                        ),
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: 12 * scale),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          t.signup.agreeTerms,
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: colors.textPrimary,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        SizedBox(height: 4 * scale),
-                        GestureDetector(
-                          onTap: () {
-                            // TODO: Show terms and conditions
-                          },
-                          child: Text(
-                            t.signup.termsAndPrivacy,
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.primary,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(height: 32 * scale),
-
-            // Sign In Link
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  t.signup.haveAccount,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: colors.textSecondary,
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => context.push(RoutePaths.login),
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.primary,
-                  ),
-                  child: Text(
-                    t.signup.signIn,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ];
-
+          );
+        case 3:
+          return SignupTermsStep(
+            agreedToTerms: signupState.agreedToTerms,
+            onTermsToggled: signupNotifier.toggleAgreedToTerms,
+          );
         default:
-          return [];
+          return const SizedBox();
       }
     }
 
     Widget buildNavigationButtons() {
-      final isLastStep = currentStep.value == totalSteps - 1;
-      final isCreateAccountDisabled = isLastStep && !agreedToTerms.value;
+      final isLastStep = signupState.currentStep == 3;
+      final isCreateAccountDisabled = isLastStep && !signupState.agreedToTerms;
 
       return Padding(
         padding: EdgeInsets.only(top: 32 * scale),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            if (currentStep.value > 0)
+            if (signupState.currentStep > 0)
               TextButton(
                 onPressed: previousStep,
                 style: TextButton.styleFrom(
@@ -477,20 +277,20 @@ class SignUpScreen extends HookConsumerWidget {
               )
             else
               const SizedBox(width: 80),
-
-            // FIXED: Use Container with fixed size for loading indicator
-            isLoading.value
+            signupState.isLoading
                 ? Container(
-                    width: 120 * scale, // Fixed width
-                    height: 48 * scale, // Fixed height
+                    width: 120 * scale,
+                    height: 48 * scale,
                     alignment: Alignment.center,
                     child: CustomLoadingIndicator(
-                      withScaffold: false, // Important: set to false
+                      withScaffold: false,
                       size: 0.4,
                     ),
                   )
                 : ElevatedButton(
-                    onPressed: isCreateAccountDisabled ? null : nextStep,
+                    onPressed: isCreateAccountDisabled
+                        ? null
+                        : (isLastStep ? handleSubmit : nextStep),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: isCreateAccountDisabled
                           ? colors.textHint
@@ -546,45 +346,35 @@ class SignUpScreen extends HookConsumerWidget {
                     scrollController: scrollController,
                     isScrolledNotifier: isScrolled,
                   ),
-
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 24 * scale),
                     child: StepIndicator(
-                      currentStep: currentStep.value,
-                      totalSteps: totalSteps,
+                      currentStep: signupState.currentStep,
+                      totalSteps: 4,
                       stepTitles: stepTitles,
                     ),
                   ),
-
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 24 * scale),
                     child: buildStepTitle(),
                   ),
-
                   SizedBox(height: 32 * scale),
-
-                  // FIXED: Removed Expanded and wrapped in Container with proper constraints
                   Container(
                     constraints: BoxConstraints(
                       minHeight: MediaQuery.of(context).size.height * 0.4,
                     ),
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: 24 * scale),
-                      child: Form(
-                        key: formKey,
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            ...buildStepContent(),
-                            buildNavigationButtons(),
-                            SizedBox(height: 20 * scale), // Added extra spacing
-                          ],
-                        ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          buildStepContent(),
+                          buildNavigationButtons(),
+                          SizedBox(height: 20 * scale),
+                        ],
                       ),
                     ),
                   ),
-
                   SizedBox(height: MediaQuery.of(context).padding.bottom + 20),
                 ],
               ),

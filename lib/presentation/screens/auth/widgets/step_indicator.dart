@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 
-import '../../../core/theme/theme.dart';
+import '../../../../../core/theme/theme.dart';
 
 class StepIndicator extends HookWidget {
   final int currentStep;

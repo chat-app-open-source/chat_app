@@ -46,16 +46,42 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Hello $name!'
 	String welcome({required Object name}) => 'Hello ${name}!';
 
-	late final TranslationsLoginEn login = TranslationsLoginEn.internal(_root);
-	late final TranslationsSignupEn signup = TranslationsSignupEn.internal(_root);
-	late final TranslationsSettingsEn settings = TranslationsSettingsEn.internal(_root);
-	late final TranslationsValidationEn validation = TranslationsValidationEn.internal(_root);
-	late final TranslationsCommonEn common = TranslationsCommonEn.internal(_root);
+	late final TranslationsHomeEn home = TranslationsHomeEn._(_root);
+	late final TranslationsLoginEn login = TranslationsLoginEn._(_root);
+	late final TranslationsSignupEn signup = TranslationsSignupEn._(_root);
+	late final TranslationsSettingsEn settings = TranslationsSettingsEn._(_root);
+	late final TranslationsValidationEn validation = TranslationsValidationEn._(_root);
+	late final TranslationsCommonEn common = TranslationsCommonEn._(_root);
+	late final TranslationsOtpEn otp = TranslationsOtpEn._(_root);
+}
+
+// Path: home
+class TranslationsHomeEn {
+	TranslationsHomeEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Welcome back! Ready to chat?'
+	String get welcomeMessage => 'Welcome back! Ready to chat?';
+
+	/// en: 'Quick Actions'
+	String get quickActions => 'Quick Actions';
+
+	/// en: 'New Chat'
+	String get newChat => 'New Chat';
+
+	/// en: 'Search'
+	String get search => 'Search';
+
+	/// en: 'Settings'
+	String get settings => 'Settings';
 }
 
 // Path: login
 class TranslationsLoginEn {
-	TranslationsLoginEn.internal(this._root);
+	TranslationsLoginEn._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -97,7 +123,7 @@ class TranslationsLoginEn {
 
 // Path: signup
 class TranslationsSignupEn {
-	TranslationsSignupEn.internal(this._root);
+	TranslationsSignupEn._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -205,7 +231,7 @@ class TranslationsSignupEn {
 
 // Path: settings
 class TranslationsSettingsEn {
-	TranslationsSettingsEn.internal(this._root);
+	TranslationsSettingsEn._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -247,7 +273,7 @@ class TranslationsSettingsEn {
 
 // Path: validation
 class TranslationsValidationEn {
-	TranslationsValidationEn.internal(this._root);
+	TranslationsValidationEn._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -301,7 +327,7 @@ class TranslationsValidationEn {
 
 // Path: common
 class TranslationsCommonEn {
-	TranslationsCommonEn.internal(this._root);
+	TranslationsCommonEn._(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -393,6 +419,57 @@ class TranslationsCommonEn {
 
 	/// en: 'Other'
 	String get other => 'Other';
+
+	/// en: 'Verify'
+	String get verify => 'Verify';
+
+	/// en: 'Logout'
+	String get logout => 'Logout';
+
+	/// en: 'Are you sure you want to logout?'
+	String get logoutConfirm => 'Are you sure you want to logout?';
+
+	/// en: 'Logged out successfully'
+	String get logoutSuccess => 'Logged out successfully';
+}
+
+// Path: otp
+class TranslationsOtpEn {
+	TranslationsOtpEn._(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Verify Your Email'
+	String get title => 'Verify Your Email';
+
+	/// en: 'We sent a verification code to'
+	String get subtitle => 'We sent a verification code to';
+
+	/// en: 'Enter Verification Code'
+	String get enterCode => 'Enter Verification Code';
+
+	/// en: 'Verify'
+	String get verify => 'Verify';
+
+	/// en: 'Resend Code'
+	String get resend => 'Resend Code';
+
+	/// en: 'Resend in'
+	String get resendIn => 'Resend in';
+
+	/// en: 'Didn't receive the code?'
+	String get didNotReceive => 'Didn\'t receive the code?';
+
+	/// en: 'Please enter a valid 6-digit code'
+	String get invalidCode => 'Please enter a valid 6-digit code';
+
+	/// en: 'Email verified successfully!'
+	String get success => 'Email verified successfully!';
+
+	/// en: 'Back to Sign Up'
+	String get backToSignup => 'Back to Sign Up';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -411,6 +488,11 @@ extension on Translations {
 		final map = <String, dynamic>{};
 		map['appName'] = 'Chat App';
 		map['welcome'] = ({required Object name}) => 'Hello ${name}!';
+		map['home.welcomeMessage'] = 'Welcome back! Ready to chat?';
+		map['home.quickActions'] = 'Quick Actions';
+		map['home.newChat'] = 'New Chat';
+		map['home.search'] = 'Search';
+		map['home.settings'] = 'Settings';
 		map['login.btnName'] = 'Sign In';
 		map['login.title'] = 'Welcome Back';
 		map['login.subtitle'] = 'Sign in to continue';
@@ -510,6 +592,20 @@ extension on Translations {
 		map['common.male'] = 'Male';
 		map['common.female'] = 'Female';
 		map['common.other'] = 'Other';
+		map['common.verify'] = 'Verify';
+		map['common.logout'] = 'Logout';
+		map['common.logoutConfirm'] = 'Are you sure you want to logout?';
+		map['common.logoutSuccess'] = 'Logged out successfully';
+		map['otp.title'] = 'Verify Your Email';
+		map['otp.subtitle'] = 'We sent a verification code to';
+		map['otp.enterCode'] = 'Enter Verification Code';
+		map['otp.verify'] = 'Verify';
+		map['otp.resend'] = 'Resend Code';
+		map['otp.resendIn'] = 'Resend in';
+		map['otp.didNotReceive'] = 'Didn\'t receive the code?';
+		map['otp.invalidCode'] = 'Please enter a valid 6-digit code';
+		map['otp.success'] = 'Email verified successfully!';
+		map['otp.backToSignup'] = 'Back to Sign Up';
 
 		_map = map;
 		return map;
