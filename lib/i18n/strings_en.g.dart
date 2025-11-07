@@ -46,18 +46,18 @@ class Translations implements BaseTranslations<AppLocale, Translations> {
 	/// en: 'Hello $name!'
 	String welcome({required Object name}) => 'Hello ${name}!';
 
-	late final TranslationsHomeEn home = TranslationsHomeEn._(_root);
-	late final TranslationsLoginEn login = TranslationsLoginEn._(_root);
-	late final TranslationsSignupEn signup = TranslationsSignupEn._(_root);
-	late final TranslationsSettingsEn settings = TranslationsSettingsEn._(_root);
-	late final TranslationsValidationEn validation = TranslationsValidationEn._(_root);
-	late final TranslationsCommonEn common = TranslationsCommonEn._(_root);
-	late final TranslationsOtpEn otp = TranslationsOtpEn._(_root);
+	late final TranslationsHomeEn home = TranslationsHomeEn.internal(_root);
+	late final TranslationsLoginEn login = TranslationsLoginEn.internal(_root);
+	late final TranslationsSignupEn signup = TranslationsSignupEn.internal(_root);
+	late final TranslationsSettingsEn settings = TranslationsSettingsEn.internal(_root);
+	late final TranslationsValidationEn validation = TranslationsValidationEn.internal(_root);
+	late final TranslationsCommonEn common = TranslationsCommonEn.internal(_root);
+	late final TranslationsOtpEn otp = TranslationsOtpEn.internal(_root);
 }
 
 // Path: home
 class TranslationsHomeEn {
-	TranslationsHomeEn._(this._root);
+	TranslationsHomeEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -77,11 +77,14 @@ class TranslationsHomeEn {
 
 	/// en: 'Settings'
 	String get settings => 'Settings';
+
+	/// en: 'User Information'
+	String get userInfo => 'User Information';
 }
 
 // Path: login
 class TranslationsLoginEn {
-	TranslationsLoginEn._(this._root);
+	TranslationsLoginEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -123,7 +126,7 @@ class TranslationsLoginEn {
 
 // Path: signup
 class TranslationsSignupEn {
-	TranslationsSignupEn._(this._root);
+	TranslationsSignupEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -231,7 +234,7 @@ class TranslationsSignupEn {
 
 // Path: settings
 class TranslationsSettingsEn {
-	TranslationsSettingsEn._(this._root);
+	TranslationsSettingsEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -273,7 +276,7 @@ class TranslationsSettingsEn {
 
 // Path: validation
 class TranslationsValidationEn {
-	TranslationsValidationEn._(this._root);
+	TranslationsValidationEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -327,7 +330,7 @@ class TranslationsValidationEn {
 
 // Path: common
 class TranslationsCommonEn {
-	TranslationsCommonEn._(this._root);
+	TranslationsCommonEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -431,11 +434,23 @@ class TranslationsCommonEn {
 
 	/// en: 'Logged out successfully'
 	String get logoutSuccess => 'Logged out successfully';
+
+	/// en: 'Email'
+	String get email => 'Email';
+
+	/// en: 'Username'
+	String get username => 'Username';
+
+	/// en: 'Member Since'
+	String get memberSince => 'Member Since';
+
+	/// en: 'Last Seen'
+	String get lastSeen => 'Last Seen';
 }
 
 // Path: otp
 class TranslationsOtpEn {
-	TranslationsOtpEn._(this._root);
+	TranslationsOtpEn.internal(this._root);
 
 	final Translations _root; // ignore: unused_field
 
@@ -493,6 +508,7 @@ extension on Translations {
 		map['home.newChat'] = 'New Chat';
 		map['home.search'] = 'Search';
 		map['home.settings'] = 'Settings';
+		map['home.userInfo'] = 'User Information';
 		map['login.btnName'] = 'Sign In';
 		map['login.title'] = 'Welcome Back';
 		map['login.subtitle'] = 'Sign in to continue';
@@ -596,6 +612,10 @@ extension on Translations {
 		map['common.logout'] = 'Logout';
 		map['common.logoutConfirm'] = 'Are you sure you want to logout?';
 		map['common.logoutSuccess'] = 'Logged out successfully';
+		map['common.email'] = 'Email';
+		map['common.username'] = 'Username';
+		map['common.memberSince'] = 'Member Since';
+		map['common.lastSeen'] = 'Last Seen';
 		map['otp.title'] = 'Verify Your Email';
 		map['otp.subtitle'] = 'We sent a verification code to';
 		map['otp.enterCode'] = 'Enter Verification Code';

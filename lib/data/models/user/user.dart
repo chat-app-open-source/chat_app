@@ -17,59 +17,77 @@ part 'user.g.dart';
 @HiveType(typeId: 0)
 abstract class User with _$User {
   @HiveField(0)
-  factory User({
-    @HiveField(1) required String? id,
+  const factory User({
+    // === REQUIRED FIELDS ===
+    @HiveField(1) @JsonKey(name: '_id') required String id,
     @HiveField(2) required String email,
-    @HiveField(3) String? password,
-    @HiveField(4) required String username,
-    @HiveField(5) required String firstName,
-    @HiveField(6) required String lastName,
-    @HiveField(7) String? phoneNumber,
-    @HiveField(8) DateTime? dateOfBirth,
-    @HiveField(9) String? profilePicture,
-    @HiveField(10) String? coverPhoto,
-    @HiveField(11) String? bio,
-    @HiveField(12) @Default('offline') String status,
-    @HiveField(13) required DateTime lastSeen,
-    @HiveField(14) @Default(false) bool isVerified,
-    @HiveField(15) String? verificationToken,
-    @HiveField(16) String? resetPasswordToken,
-    @HiveField(17) DateTime? resetPasswordExpires,
-    @HiveField(18) @Default(null) String? oauthProvider,
-    @HiveField(19) String? oauthId,
-    @HiveField(20) @Default(null) String? gender,
-    @HiveField(21) @Default('en') String language,
-    @HiveField(22) String? country,
-    @HiveField(23) required PrivacySettings privacySettings,
-    @HiveField(24) required NotificationSettings notificationSettings,
-    @HiveField(25) required SecuritySettings securitySettings,
-    @HiveField(26)
-    @UserDeviceTokenConverter()
-    required List<DeviceToken> deviceTokens,
-    @HiveField(27) @Default([]) List<String> subscribedTopics,
-    @HiveField(28) @Default([]) List<String> contacts,
-    @HiveField(29) @Default([]) List<String> blockedUsers,
-    @HiveField(30) @Default([]) List<String> groups,
-    @HiveField(31) @Default([]) List<String> callHistory,
-    @HiveField(32) required DateTime createdAt,
-    @HiveField(33) required DateTime updatedAt,
-    @HiveField(34) @Default(false) bool isLocked,
-    @HiveField(35) DateTime? lockUntil,
-    @HiveField(36) @Default(null) String? lockReason,
-    @HiveField(37) @Default(0) int lockCount,
-    @HiveField(38) @Default(false) bool twoFactorEnabled,
+    @HiveField(3) required String username,
+    @HiveField(4) required String firstName,
+    @HiveField(5) required String lastName,
+    @HiveField(6) @Iso8601DateTimeConverter() required DateTime lastSeen,
+    @HiveField(7) @Iso8601DateTimeConverter() required DateTime createdAt,
+    @HiveField(8) @Iso8601DateTimeConverter() required DateTime updatedAt,
+    @HiveField(9) required PrivacySettings privacySettings,
+    @HiveField(10) required NotificationSettings notificationSettings,
+    @HiveField(11) required SecuritySettings securitySettings,
+    @HiveField(12) required EncryptionSettings encryptionSettings,
+
+    // === OPTIONAL FIELDS ===
+    @HiveField(13) String? phoneNumber,
+    @HiveField(14) @NullableIso8601DateTimeConverter() DateTime? dateOfBirth,
+    @HiveField(15) String? profilePicture,
+    @HiveField(16) String? coverPhoto,
+    @HiveField(17) String? bio,
+    @HiveField(18) @Default('offline') String status,
+    @HiveField(19) @Default(false) bool isVerified,
+    @HiveField(20) String? oauthProvider,
+    @HiveField(21) String? oauthId,
+    @HiveField(22) String? gender,
+    @HiveField(23) @Default('en') String language,
+    @HiveField(24) String? country,
+
+    // === LISTS ===
+    @HiveField(25) @Default([]) List<String> subscribedTopics,
+    @HiveField(26) @Default([]) List<String> contacts,
+    @HiveField(27) @Default([]) List<String> blockedUsers,
+    @HiveField(28) @Default([]) List<String> groups,
+    @HiveField(29) @Default([]) List<String> callHistory,
+
+    // === SECURITY FIELDS ===
+    @HiveField(30) @Default(false) bool isLocked,
+    @HiveField(31) @Default(0) int lockCount,
+    @HiveField(32) @Default(false) bool twoFactorEnabled,
+
+    // === NOT IN API - FOR LOCAL USE ONLY ===
+    @HiveField(33) String? password,
+    @HiveField(34) String? verificationToken,
+    @HiveField(35) String? resetPasswordToken,
+    @HiveField(36)
+    @NullableIso8601DateTimeConverter()
+    DateTime? resetPasswordExpires,
+    @HiveField(37) @NullableIso8601DateTimeConverter() DateTime? lockUntil,
+    @HiveField(38) String? lockReason,
     @HiveField(39) String? twoFactorSecret,
     @HiveField(40) @Default([]) List<String> twoFactorBackupCodes,
+
+    // === COMPLEX LISTS ===
     @HiveField(41)
-    @UserCredentialConverter()
-    required List<Credential> credentials,
+    @UserDeviceTokenConverter()
+    @Default([])
+    List<DeviceToken> deviceTokens,
     @HiveField(42)
+    @UserCredentialConverter()
+    @Default([])
+    List<Credential> credentials,
+    @HiveField(43)
     @UserActiveSessionConverter()
-    required List<ActiveSession> activeSessions,
-    @HiveField(43) String? publicKey,
-    @HiveField(44) String? privateKeyEncrypted,
-    @HiveField(45) String? keySalt,
-    @HiveField(46) required EncryptionSettings encryptionSettings,
+    @Default([])
+    List<ActiveSession> activeSessions,
+
+    // === ENCRYPTION KEYS ===
+    @HiveField(44) String? publicKey,
+    @HiveField(45) String? privateKeyEncrypted,
+    @HiveField(46) String? keySalt,
   }) = _User;
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);

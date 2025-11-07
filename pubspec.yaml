@@ -28,6 +28,9 @@ dependencies:
   json_annotation: ^4.9.0
   flutter_secure_storage: ^9.2.4
   otp_input: ^1.0.3
+  connectivity_plus: ^7.0.0
+  dio: ^5.9.0
+  rxdart: ^0.28.0
 
 dev_dependencies:
   flutter_test:

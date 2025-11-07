@@ -144,7 +144,7 @@ class _$SecuritySettingsCopyWithImpl<$Res>
 @JsonSerializable()
 @HiveField(0)
 class _SecuritySettings implements SecuritySettings {
-  _SecuritySettings(
+  const _SecuritySettings(
       {@HiveField(1) this.loginAlerts = true,
       @HiveField(2) this.passwordChangeAlerts = true,
       @HiveField(3) this.newDeviceAlerts = true,

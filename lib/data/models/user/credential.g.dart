@@ -82,16 +82,16 @@ _Credential _$CredentialFromJson(Map<String, dynamic> json) => _Credential(
               ?.map((e) => e as String)
               .toList() ??
           const [],
-      deviceType: json['deviceType'] as String? ?? 'web',
+      deviceType: json['deviceType'] as String? ?? 'android',
       deviceName: json['deviceName'] as String? ?? 'Unknown Device',
       webauthnUserID: json['webauthnUserID'] as String,
       deviceTypeInternal:
           json['deviceTypeInternal'] as String? ?? 'singleDevice',
       backedUp: json['backedUp'] as bool? ?? false,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-      lastUsed: json['lastUsed'] == null
-          ? null
-          : DateTime.parse(json['lastUsed'] as String),
+      createdAt: const Iso8601DateTimeConverter()
+          .fromJson(json['createdAt'] as String),
+      lastUsed: const NullableIso8601DateTimeConverter()
+          .fromJson(json['lastUsed'] as String?),
     );
 
 Map<String, dynamic> _$CredentialToJson(_Credential instance) =>
@@ -105,6 +105,7 @@ Map<String, dynamic> _$CredentialToJson(_Credential instance) =>
       'webauthnUserID': instance.webauthnUserID,
       'deviceTypeInternal': instance.deviceTypeInternal,
       'backedUp': instance.backedUp,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'lastUsed': instance.lastUsed?.toIso8601String(),
+      'createdAt': const Iso8601DateTimeConverter().toJson(instance.createdAt),
+      'lastUsed':
+          const NullableIso8601DateTimeConverter().toJson(instance.lastUsed),
     };

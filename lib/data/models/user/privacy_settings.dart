@@ -8,7 +8,7 @@ part 'privacy_settings.g.dart';
 @HiveType(typeId: 1)
 abstract class PrivacySettings with _$PrivacySettings {
   @HiveField(0)
-  factory PrivacySettings({
+  const factory PrivacySettings({
     @HiveField(1) @Default('everyone') String lastSeen,
     @HiveField(2) @Default('everyone') String profilePhoto,
     @HiveField(3) @Default('everyone') String status,

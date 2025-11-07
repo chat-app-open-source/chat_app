@@ -32,6 +32,26 @@ class ApiEndpoints {
   static const String platformInfo =
       '$baseUrl/auth/platform-info'; // For testing
 
+  // User Profile Endpoints
+  static const String userProfile = '$baseUrl/users/profile';
+  static const String searchUsers = '$baseUrl/users/search';
+  static String getUserById(String userId) => '$baseUrl/users/$userId';
+  static const String updateProfile = '$baseUrl/users/profile';
+
+  // Settings Endpoints
+  static const String updatePrivacy = '$baseUrl/users/privacy';
+  static const String updateNotifications = '$baseUrl/users/notifications';
+  static const String updateSecurity = '$baseUrl/users/security';
+  static const String updateStatus = '$baseUrl/users/status';
+
+  // Media Endpoints
+  static const String updateProfilePicture = '$baseUrl/users/profile-picture';
+  static const String updateCoverPhoto = '$baseUrl/users/cover-photo';
+
+  // Account Management Endpoints
+  static const String rotateKeys = '$baseUrl/users/rotate-keys';
+  static const String deleteAccount = '$baseUrl/users/account';
+
   // Biometric Authentication Endpoints
   static const String biometricAuthenticationOptions =
       '$baseUrl/biometric/authentication/options';
@@ -69,7 +89,6 @@ class ApiEndpoints {
   // Chat and Media Endpoints
   static const String uploadFile =
       '$baseUrl/files/upload'; // Moved to /files for consistency
-  static const String userProfile = '$baseUrl/user/profile';
   static const String chat = '$baseUrl/chat'; // Placeholder for chat routes
   static const String calls = '$baseUrl/calls'; // Placeholder for call routes
   static const String meetings =
@@ -79,6 +98,13 @@ class ApiEndpoints {
   static const String files =
       '$baseUrl/files'; // Placeholder for file routes (beyond upload)
 
-  // Note: Specific sub-endpoints under /chat, /calls, /meetings, /stories, /files should be added
-  // as needed based on backend implementation (e.g., /chat/messages, /files/download).
+  // Utility method to build endpoint with parameters
+  static String buildEndpoint(String base, {Map<String, dynamic>? params}) {
+    if (params == null || params.isEmpty) return base;
+
+    final queryString = params.entries
+        .map((e) => '${e.key}=${Uri.encodeComponent(e.value.toString())}')
+        .join('&');
+    return '$base?$queryString';
+  }
 }

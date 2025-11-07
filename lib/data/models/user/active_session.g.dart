@@ -65,8 +65,10 @@ _ActiveSession _$ActiveSessionFromJson(Map<String, dynamic> json) =>
       deviceType: json['deviceType'] as String,
       userAgent: json['userAgent'] as String,
       ipAddress: json['ipAddress'] as String,
-      lastActivity: DateTime.parse(json['lastActivity'] as String),
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      lastActivity: const Iso8601DateTimeConverter()
+          .fromJson(json['lastActivity'] as String),
+      createdAt: const Iso8601DateTimeConverter()
+          .fromJson(json['createdAt'] as String),
     );
 
 Map<String, dynamic> _$ActiveSessionToJson(_ActiveSession instance) =>
@@ -75,6 +77,7 @@ Map<String, dynamic> _$ActiveSessionToJson(_ActiveSession instance) =>
       'deviceType': instance.deviceType,
       'userAgent': instance.userAgent,
       'ipAddress': instance.ipAddress,
-      'lastActivity': instance.lastActivity.toIso8601String(),
-      'createdAt': instance.createdAt.toIso8601String(),
+      'lastActivity':
+          const Iso8601DateTimeConverter().toJson(instance.lastActivity),
+      'createdAt': const Iso8601DateTimeConverter().toJson(instance.createdAt),
     };

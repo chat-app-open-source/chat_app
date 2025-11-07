@@ -292,6 +292,7 @@ class __$LoginResponseCopyWithImpl<$Res>
 mixin _$LoginResponseData {
   LoginUser get user;
   LoginTokens get tokens;
+  String get sessionId;
 
   /// Create a copy of LoginResponseData
   /// with the given fields replaced by the non-null parameter values.
@@ -310,16 +311,18 @@ mixin _$LoginResponseData {
         (other.runtimeType == runtimeType &&
             other is LoginResponseData &&
             (identical(other.user, user) || other.user == user) &&
-            (identical(other.tokens, tokens) || other.tokens == tokens));
+            (identical(other.tokens, tokens) || other.tokens == tokens) &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, user, tokens);
+  int get hashCode => Object.hash(runtimeType, user, tokens, sessionId);
 
   @override
   String toString() {
-    return 'LoginResponseData(user: $user, tokens: $tokens)';
+    return 'LoginResponseData(user: $user, tokens: $tokens, sessionId: $sessionId)';
   }
 }
 
@@ -329,7 +332,7 @@ abstract mixin class $LoginResponseDataCopyWith<$Res> {
           LoginResponseData value, $Res Function(LoginResponseData) _then) =
       _$LoginResponseDataCopyWithImpl;
   @useResult
-  $Res call({LoginUser user, LoginTokens tokens});
+  $Res call({LoginUser user, LoginTokens tokens, String sessionId});
 
   $LoginUserCopyWith<$Res> get user;
   $LoginTokensCopyWith<$Res> get tokens;
@@ -350,6 +353,7 @@ class _$LoginResponseDataCopyWithImpl<$Res>
   $Res call({
     Object? user = null,
     Object? tokens = null,
+    Object? sessionId = null,
   }) {
     return _then(_self.copyWith(
       user: null == user
@@ -360,6 +364,10 @@ class _$LoginResponseDataCopyWithImpl<$Res>
           ? _self.tokens
           : tokens // ignore: cast_nullable_to_non_nullable
               as LoginTokens,
+      sessionId: null == sessionId
+          ? _self.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 
@@ -387,7 +395,8 @@ class _$LoginResponseDataCopyWithImpl<$Res>
 /// @nodoc
 @JsonSerializable()
 class _LoginResponseData implements LoginResponseData {
-  const _LoginResponseData({required this.user, required this.tokens});
+  const _LoginResponseData(
+      {required this.user, required this.tokens, required this.sessionId});
   factory _LoginResponseData.fromJson(Map<String, dynamic> json) =>
       _$LoginResponseDataFromJson(json);
 
@@ -395,6 +404,8 @@ class _LoginResponseData implements LoginResponseData {
   final LoginUser user;
   @override
   final LoginTokens tokens;
+  @override
+  final String sessionId;
 
   /// Create a copy of LoginResponseData
   /// with the given fields replaced by the non-null parameter values.
@@ -417,16 +428,18 @@ class _LoginResponseData implements LoginResponseData {
         (other.runtimeType == runtimeType &&
             other is _LoginResponseData &&
             (identical(other.user, user) || other.user == user) &&
-            (identical(other.tokens, tokens) || other.tokens == tokens));
+            (identical(other.tokens, tokens) || other.tokens == tokens) &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(runtimeType, user, tokens);
+  int get hashCode => Object.hash(runtimeType, user, tokens, sessionId);
 
   @override
   String toString() {
-    return 'LoginResponseData(user: $user, tokens: $tokens)';
+    return 'LoginResponseData(user: $user, tokens: $tokens, sessionId: $sessionId)';
   }
 }
 
@@ -438,7 +451,7 @@ abstract mixin class _$LoginResponseDataCopyWith<$Res>
       __$LoginResponseDataCopyWithImpl;
   @override
   @useResult
-  $Res call({LoginUser user, LoginTokens tokens});
+  $Res call({LoginUser user, LoginTokens tokens, String sessionId});
 
   @override
   $LoginUserCopyWith<$Res> get user;
@@ -461,6 +474,7 @@ class __$LoginResponseDataCopyWithImpl<$Res>
   $Res call({
     Object? user = null,
     Object? tokens = null,
+    Object? sessionId = null,
   }) {
     return _then(_LoginResponseData(
       user: null == user
@@ -471,6 +485,10 @@ class __$LoginResponseDataCopyWithImpl<$Res>
           ? _self.tokens
           : tokens // ignore: cast_nullable_to_non_nullable
               as LoginTokens,
+      sessionId: null == sessionId
+          ? _self.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 

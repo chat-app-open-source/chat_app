@@ -20,6 +20,7 @@ mixin _$EncryptionSettings {
   @HiveField(2)
   int get keyRotationInterval;
   @HiveField(3)
+  @Iso8601DateTimeConverter()
   DateTime get lastKeyRotation;
 
   /// Create a copy of EncryptionSettings
@@ -66,7 +67,7 @@ abstract mixin class $EncryptionSettingsCopyWith<$Res> {
   $Res call(
       {@HiveField(1) String algorithm,
       @HiveField(2) int keyRotationInterval,
-      @HiveField(3) DateTime lastKeyRotation});
+      @HiveField(3) @Iso8601DateTimeConverter() DateTime lastKeyRotation});
 }
 
 /// @nodoc
@@ -109,8 +110,8 @@ class _$EncryptionSettingsCopyWithImpl<$Res>
 class _EncryptionSettings implements EncryptionSettings {
   _EncryptionSettings(
       {@HiveField(1) this.algorithm = 'x25519-xsalsa20-poly1305',
-      @HiveField(2) this.keyRotationInterval = 30 * 24 * 60 * 60 * 1000,
-      @HiveField(3) required this.lastKeyRotation});
+      @HiveField(2) this.keyRotationInterval = 2592000000,
+      @HiveField(3) @Iso8601DateTimeConverter() required this.lastKeyRotation});
   factory _EncryptionSettings.fromJson(Map<String, dynamic> json) =>
       _$EncryptionSettingsFromJson(json);
 
@@ -124,6 +125,7 @@ class _EncryptionSettings implements EncryptionSettings {
   final int keyRotationInterval;
   @override
   @HiveField(3)
+  @Iso8601DateTimeConverter()
   final DateTime lastKeyRotation;
 
   /// Create a copy of EncryptionSettings
@@ -176,7 +178,7 @@ abstract mixin class _$EncryptionSettingsCopyWith<$Res>
   $Res call(
       {@HiveField(1) String algorithm,
       @HiveField(2) int keyRotationInterval,
-      @HiveField(3) DateTime lastKeyRotation});
+      @HiveField(3) @Iso8601DateTimeConverter() DateTime lastKeyRotation});
 }
 
 /// @nodoc

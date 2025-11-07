@@ -15,101 +15,109 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$User {
+// === REQUIRED FIELDS ===
   @HiveField(1)
-  String? get id;
+  @JsonKey(name: '_id')
+  String get id;
   @HiveField(2)
   String get email;
   @HiveField(3)
-  String? get password;
-  @HiveField(4)
   String get username;
-  @HiveField(5)
+  @HiveField(4)
   String get firstName;
-  @HiveField(6)
+  @HiveField(5)
   String get lastName;
-  @HiveField(7)
-  String? get phoneNumber;
-  @HiveField(8)
-  DateTime? get dateOfBirth;
-  @HiveField(9)
-  String? get profilePicture;
-  @HiveField(10)
-  String? get coverPhoto;
-  @HiveField(11)
-  String? get bio;
-  @HiveField(12)
-  String get status;
-  @HiveField(13)
+  @HiveField(6)
+  @Iso8601DateTimeConverter()
   DateTime get lastSeen;
-  @HiveField(14)
-  bool get isVerified;
-  @HiveField(15)
-  String? get verificationToken;
-  @HiveField(16)
-  String? get resetPasswordToken;
-  @HiveField(17)
-  DateTime? get resetPasswordExpires;
-  @HiveField(18)
-  String? get oauthProvider;
-  @HiveField(19)
-  String? get oauthId;
-  @HiveField(20)
-  String? get gender;
-  @HiveField(21)
-  String get language;
-  @HiveField(22)
-  String? get country;
-  @HiveField(23)
-  PrivacySettings get privacySettings;
-  @HiveField(24)
-  NotificationSettings get notificationSettings;
-  @HiveField(25)
-  SecuritySettings get securitySettings;
-  @HiveField(26)
-  @UserDeviceTokenConverter()
-  List<DeviceToken> get deviceTokens;
-  @HiveField(27)
-  List<String> get subscribedTopics;
-  @HiveField(28)
-  List<String> get contacts;
-  @HiveField(29)
-  List<String> get blockedUsers;
-  @HiveField(30)
-  List<String> get groups;
-  @HiveField(31)
-  List<String> get callHistory;
-  @HiveField(32)
+  @HiveField(7)
+  @Iso8601DateTimeConverter()
   DateTime get createdAt;
-  @HiveField(33)
+  @HiveField(8)
+  @Iso8601DateTimeConverter()
   DateTime get updatedAt;
-  @HiveField(34)
+  @HiveField(9)
+  PrivacySettings get privacySettings;
+  @HiveField(10)
+  NotificationSettings get notificationSettings;
+  @HiveField(11)
+  SecuritySettings get securitySettings;
+  @HiveField(12)
+  EncryptionSettings get encryptionSettings; // === OPTIONAL FIELDS ===
+  @HiveField(13)
+  String? get phoneNumber;
+  @HiveField(14)
+  @NullableIso8601DateTimeConverter()
+  DateTime? get dateOfBirth;
+  @HiveField(15)
+  String? get profilePicture;
+  @HiveField(16)
+  String? get coverPhoto;
+  @HiveField(17)
+  String? get bio;
+  @HiveField(18)
+  String get status;
+  @HiveField(19)
+  bool get isVerified;
+  @HiveField(20)
+  String? get oauthProvider;
+  @HiveField(21)
+  String? get oauthId;
+  @HiveField(22)
+  String? get gender;
+  @HiveField(23)
+  String get language;
+  @HiveField(24)
+  String? get country; // === LISTS ===
+  @HiveField(25)
+  List<String> get subscribedTopics;
+  @HiveField(26)
+  List<String> get contacts;
+  @HiveField(27)
+  List<String> get blockedUsers;
+  @HiveField(28)
+  List<String> get groups;
+  @HiveField(29)
+  List<String> get callHistory; // === SECURITY FIELDS ===
+  @HiveField(30)
   bool get isLocked;
-  @HiveField(35)
-  DateTime? get lockUntil;
-  @HiveField(36)
-  String? get lockReason;
-  @HiveField(37)
+  @HiveField(31)
   int get lockCount;
+  @HiveField(32)
+  bool get twoFactorEnabled; // === NOT IN API - FOR LOCAL USE ONLY ===
+  @HiveField(33)
+  String? get password;
+  @HiveField(34)
+  String? get verificationToken;
+  @HiveField(35)
+  String? get resetPasswordToken;
+  @HiveField(36)
+  @NullableIso8601DateTimeConverter()
+  DateTime? get resetPasswordExpires;
+  @HiveField(37)
+  @NullableIso8601DateTimeConverter()
+  DateTime? get lockUntil;
   @HiveField(38)
-  bool get twoFactorEnabled;
+  String? get lockReason;
   @HiveField(39)
   String? get twoFactorSecret;
   @HiveField(40)
-  List<String> get twoFactorBackupCodes;
+  List<String> get twoFactorBackupCodes; // === COMPLEX LISTS ===
   @HiveField(41)
+  @UserDeviceTokenConverter()
+  List<DeviceToken> get deviceTokens;
+  @HiveField(42)
   @UserCredentialConverter()
   List<Credential> get credentials;
-  @HiveField(42)
-  @UserActiveSessionConverter()
-  List<ActiveSession> get activeSessions;
   @HiveField(43)
-  String? get publicKey;
+  @UserActiveSessionConverter()
+  List<ActiveSession> get activeSessions; // === ENCRYPTION KEYS ===
   @HiveField(44)
-  String? get privateKeyEncrypted;
+  String? get publicKey;
   @HiveField(45)
-  String? get keySalt;
+  String? get privateKeyEncrypted;
   @HiveField(46)
-  EncryptionSettings get encryptionSettings;
+  String? get keySalt;
 
   /// Create a copy of User
   /// with the given fields replaced by the non-null parameter values.
@@ -128,14 +136,26 @@ mixin _$User {
             other is User &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.password, password) ||
-                other.password == password) &&
             (identical(other.username, username) ||
                 other.username == username) &&
             (identical(other.firstName, firstName) ||
                 other.firstName == firstName) &&
             (identical(other.lastName, lastName) ||
                 other.lastName == lastName) &&
+            (identical(other.lastSeen, lastSeen) ||
+                other.lastSeen == lastSeen) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.privacySettings, privacySettings) ||
+                other.privacySettings == privacySettings) &&
+            (identical(other.notificationSettings, notificationSettings) ||
+                other.notificationSettings == notificationSettings) &&
+            (identical(other.securitySettings, securitySettings) ||
+                other.securitySettings == securitySettings) &&
+            (identical(other.encryptionSettings, encryptionSettings) ||
+                other.encryptionSettings == encryptionSettings) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.dateOfBirth, dateOfBirth) ||
@@ -146,16 +166,8 @@ mixin _$User {
                 other.coverPhoto == coverPhoto) &&
             (identical(other.bio, bio) || other.bio == bio) &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.lastSeen, lastSeen) ||
-                other.lastSeen == lastSeen) &&
             (identical(other.isVerified, isVerified) ||
                 other.isVerified == isVerified) &&
-            (identical(other.verificationToken, verificationToken) ||
-                other.verificationToken == verificationToken) &&
-            (identical(other.resetPasswordToken, resetPasswordToken) ||
-                other.resetPasswordToken == resetPasswordToken) &&
-            (identical(other.resetPasswordExpires, resetPasswordExpires) ||
-                other.resetPasswordExpires == resetPasswordExpires) &&
             (identical(other.oauthProvider, oauthProvider) ||
                 other.oauthProvider == oauthProvider) &&
             (identical(other.oauthId, oauthId) || other.oauthId == oauthId) &&
@@ -163,14 +175,6 @@ mixin _$User {
             (identical(other.language, language) ||
                 other.language == language) &&
             (identical(other.country, country) || other.country == country) &&
-            (identical(other.privacySettings, privacySettings) ||
-                other.privacySettings == privacySettings) &&
-            (identical(other.notificationSettings, notificationSettings) ||
-                other.notificationSettings == notificationSettings) &&
-            (identical(other.securitySettings, securitySettings) ||
-                other.securitySettings == securitySettings) &&
-            const DeepCollectionEquality()
-                .equals(other.deviceTokens, deviceTokens) &&
             const DeepCollectionEquality()
                 .equals(other.subscribedTopics, subscribedTopics) &&
             const DeepCollectionEquality().equals(other.contacts, contacts) &&
@@ -179,24 +183,30 @@ mixin _$User {
             const DeepCollectionEquality().equals(other.groups, groups) &&
             const DeepCollectionEquality()
                 .equals(other.callHistory, callHistory) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
             (identical(other.isLocked, isLocked) ||
                 other.isLocked == isLocked) &&
-            (identical(other.lockUntil, lockUntil) ||
-                other.lockUntil == lockUntil) &&
-            (identical(other.lockReason, lockReason) ||
-                other.lockReason == lockReason) &&
             (identical(other.lockCount, lockCount) ||
                 other.lockCount == lockCount) &&
             (identical(other.twoFactorEnabled, twoFactorEnabled) ||
                 other.twoFactorEnabled == twoFactorEnabled) &&
+            (identical(other.password, password) ||
+                other.password == password) &&
+            (identical(other.verificationToken, verificationToken) ||
+                other.verificationToken == verificationToken) &&
+            (identical(other.resetPasswordToken, resetPasswordToken) ||
+                other.resetPasswordToken == resetPasswordToken) &&
+            (identical(other.resetPasswordExpires, resetPasswordExpires) ||
+                other.resetPasswordExpires == resetPasswordExpires) &&
+            (identical(other.lockUntil, lockUntil) ||
+                other.lockUntil == lockUntil) &&
+            (identical(other.lockReason, lockReason) ||
+                other.lockReason == lockReason) &&
             (identical(other.twoFactorSecret, twoFactorSecret) ||
                 other.twoFactorSecret == twoFactorSecret) &&
             const DeepCollectionEquality()
                 .equals(other.twoFactorBackupCodes, twoFactorBackupCodes) &&
+            const DeepCollectionEquality()
+                .equals(other.deviceTokens, deviceTokens) &&
             const DeepCollectionEquality()
                 .equals(other.credentials, credentials) &&
             const DeepCollectionEquality()
@@ -205,9 +215,7 @@ mixin _$User {
                 other.publicKey == publicKey) &&
             (identical(other.privateKeyEncrypted, privateKeyEncrypted) ||
                 other.privateKeyEncrypted == privateKeyEncrypted) &&
-            (identical(other.keySalt, keySalt) || other.keySalt == keySalt) &&
-            (identical(other.encryptionSettings, encryptionSettings) ||
-                other.encryptionSettings == encryptionSettings));
+            (identical(other.keySalt, keySalt) || other.keySalt == keySalt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -216,55 +224,55 @@ mixin _$User {
         runtimeType,
         id,
         email,
-        password,
         username,
         firstName,
         lastName,
+        lastSeen,
+        createdAt,
+        updatedAt,
+        privacySettings,
+        notificationSettings,
+        securitySettings,
+        encryptionSettings,
         phoneNumber,
         dateOfBirth,
         profilePicture,
         coverPhoto,
         bio,
         status,
-        lastSeen,
         isVerified,
-        verificationToken,
-        resetPasswordToken,
-        resetPasswordExpires,
         oauthProvider,
         oauthId,
         gender,
         language,
         country,
-        privacySettings,
-        notificationSettings,
-        securitySettings,
-        const DeepCollectionEquality().hash(deviceTokens),
         const DeepCollectionEquality().hash(subscribedTopics),
         const DeepCollectionEquality().hash(contacts),
         const DeepCollectionEquality().hash(blockedUsers),
         const DeepCollectionEquality().hash(groups),
         const DeepCollectionEquality().hash(callHistory),
-        createdAt,
-        updatedAt,
         isLocked,
-        lockUntil,
-        lockReason,
         lockCount,
         twoFactorEnabled,
+        password,
+        verificationToken,
+        resetPasswordToken,
+        resetPasswordExpires,
+        lockUntil,
+        lockReason,
         twoFactorSecret,
         const DeepCollectionEquality().hash(twoFactorBackupCodes),
+        const DeepCollectionEquality().hash(deviceTokens),
         const DeepCollectionEquality().hash(credentials),
         const DeepCollectionEquality().hash(activeSessions),
         publicKey,
         privateKeyEncrypted,
-        keySalt,
-        encryptionSettings
+        keySalt
       ]);
 
   @override
   String toString() {
-    return 'User(id: $id, email: $email, password: $password, username: $username, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, profilePicture: $profilePicture, coverPhoto: $coverPhoto, bio: $bio, status: $status, lastSeen: $lastSeen, isVerified: $isVerified, verificationToken: $verificationToken, resetPasswordToken: $resetPasswordToken, resetPasswordExpires: $resetPasswordExpires, oauthProvider: $oauthProvider, oauthId: $oauthId, gender: $gender, language: $language, country: $country, privacySettings: $privacySettings, notificationSettings: $notificationSettings, securitySettings: $securitySettings, deviceTokens: $deviceTokens, subscribedTopics: $subscribedTopics, contacts: $contacts, blockedUsers: $blockedUsers, groups: $groups, callHistory: $callHistory, createdAt: $createdAt, updatedAt: $updatedAt, isLocked: $isLocked, lockUntil: $lockUntil, lockReason: $lockReason, lockCount: $lockCount, twoFactorEnabled: $twoFactorEnabled, twoFactorSecret: $twoFactorSecret, twoFactorBackupCodes: $twoFactorBackupCodes, credentials: $credentials, activeSessions: $activeSessions, publicKey: $publicKey, privateKeyEncrypted: $privateKeyEncrypted, keySalt: $keySalt, encryptionSettings: $encryptionSettings)';
+    return 'User(id: $id, email: $email, username: $username, firstName: $firstName, lastName: $lastName, lastSeen: $lastSeen, createdAt: $createdAt, updatedAt: $updatedAt, privacySettings: $privacySettings, notificationSettings: $notificationSettings, securitySettings: $securitySettings, encryptionSettings: $encryptionSettings, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, profilePicture: $profilePicture, coverPhoto: $coverPhoto, bio: $bio, status: $status, isVerified: $isVerified, oauthProvider: $oauthProvider, oauthId: $oauthId, gender: $gender, language: $language, country: $country, subscribedTopics: $subscribedTopics, contacts: $contacts, blockedUsers: $blockedUsers, groups: $groups, callHistory: $callHistory, isLocked: $isLocked, lockCount: $lockCount, twoFactorEnabled: $twoFactorEnabled, password: $password, verificationToken: $verificationToken, resetPasswordToken: $resetPasswordToken, resetPasswordExpires: $resetPasswordExpires, lockUntil: $lockUntil, lockReason: $lockReason, twoFactorSecret: $twoFactorSecret, twoFactorBackupCodes: $twoFactorBackupCodes, deviceTokens: $deviceTokens, credentials: $credentials, activeSessions: $activeSessions, publicKey: $publicKey, privateKeyEncrypted: $privateKeyEncrypted, keySalt: $keySalt)';
   }
 }
 
@@ -274,54 +282,56 @@ abstract mixin class $UserCopyWith<$Res> {
       _$UserCopyWithImpl;
   @useResult
   $Res call(
-      {@HiveField(1) String? id,
+      {@HiveField(1) @JsonKey(name: '_id') String id,
       @HiveField(2) String email,
-      @HiveField(3) String? password,
-      @HiveField(4) String username,
-      @HiveField(5) String firstName,
-      @HiveField(6) String lastName,
-      @HiveField(7) String? phoneNumber,
-      @HiveField(8) DateTime? dateOfBirth,
-      @HiveField(9) String? profilePicture,
-      @HiveField(10) String? coverPhoto,
-      @HiveField(11) String? bio,
-      @HiveField(12) String status,
-      @HiveField(13) DateTime lastSeen,
-      @HiveField(14) bool isVerified,
-      @HiveField(15) String? verificationToken,
-      @HiveField(16) String? resetPasswordToken,
-      @HiveField(17) DateTime? resetPasswordExpires,
-      @HiveField(18) String? oauthProvider,
-      @HiveField(19) String? oauthId,
-      @HiveField(20) String? gender,
-      @HiveField(21) String language,
-      @HiveField(22) String? country,
-      @HiveField(23) PrivacySettings privacySettings,
-      @HiveField(24) NotificationSettings notificationSettings,
-      @HiveField(25) SecuritySettings securitySettings,
-      @HiveField(26) @UserDeviceTokenConverter() List<DeviceToken> deviceTokens,
-      @HiveField(27) List<String> subscribedTopics,
-      @HiveField(28) List<String> contacts,
-      @HiveField(29) List<String> blockedUsers,
-      @HiveField(30) List<String> groups,
-      @HiveField(31) List<String> callHistory,
-      @HiveField(32) DateTime createdAt,
-      @HiveField(33) DateTime updatedAt,
-      @HiveField(34) bool isLocked,
-      @HiveField(35) DateTime? lockUntil,
-      @HiveField(36) String? lockReason,
-      @HiveField(37) int lockCount,
-      @HiveField(38) bool twoFactorEnabled,
+      @HiveField(3) String username,
+      @HiveField(4) String firstName,
+      @HiveField(5) String lastName,
+      @HiveField(6) @Iso8601DateTimeConverter() DateTime lastSeen,
+      @HiveField(7) @Iso8601DateTimeConverter() DateTime createdAt,
+      @HiveField(8) @Iso8601DateTimeConverter() DateTime updatedAt,
+      @HiveField(9) PrivacySettings privacySettings,
+      @HiveField(10) NotificationSettings notificationSettings,
+      @HiveField(11) SecuritySettings securitySettings,
+      @HiveField(12) EncryptionSettings encryptionSettings,
+      @HiveField(13) String? phoneNumber,
+      @HiveField(14) @NullableIso8601DateTimeConverter() DateTime? dateOfBirth,
+      @HiveField(15) String? profilePicture,
+      @HiveField(16) String? coverPhoto,
+      @HiveField(17) String? bio,
+      @HiveField(18) String status,
+      @HiveField(19) bool isVerified,
+      @HiveField(20) String? oauthProvider,
+      @HiveField(21) String? oauthId,
+      @HiveField(22) String? gender,
+      @HiveField(23) String language,
+      @HiveField(24) String? country,
+      @HiveField(25) List<String> subscribedTopics,
+      @HiveField(26) List<String> contacts,
+      @HiveField(27) List<String> blockedUsers,
+      @HiveField(28) List<String> groups,
+      @HiveField(29) List<String> callHistory,
+      @HiveField(30) bool isLocked,
+      @HiveField(31) int lockCount,
+      @HiveField(32) bool twoFactorEnabled,
+      @HiveField(33) String? password,
+      @HiveField(34) String? verificationToken,
+      @HiveField(35) String? resetPasswordToken,
+      @HiveField(36)
+      @NullableIso8601DateTimeConverter()
+      DateTime? resetPasswordExpires,
+      @HiveField(37) @NullableIso8601DateTimeConverter() DateTime? lockUntil,
+      @HiveField(38) String? lockReason,
       @HiveField(39) String? twoFactorSecret,
       @HiveField(40) List<String> twoFactorBackupCodes,
-      @HiveField(41) @UserCredentialConverter() List<Credential> credentials,
-      @HiveField(42)
+      @HiveField(41) @UserDeviceTokenConverter() List<DeviceToken> deviceTokens,
+      @HiveField(42) @UserCredentialConverter() List<Credential> credentials,
+      @HiveField(43)
       @UserActiveSessionConverter()
       List<ActiveSession> activeSessions,
-      @HiveField(43) String? publicKey,
-      @HiveField(44) String? privateKeyEncrypted,
-      @HiveField(45) String? keySalt,
-      @HiveField(46) EncryptionSettings encryptionSettings});
+      @HiveField(44) String? publicKey,
+      @HiveField(45) String? privateKeyEncrypted,
+      @HiveField(46) String? keySalt});
 
   $PrivacySettingsCopyWith<$Res> get privacySettings;
   $NotificationSettingsCopyWith<$Res> get notificationSettings;
@@ -341,66 +351,62 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? email = null,
-    Object? password = freezed,
     Object? username = null,
     Object? firstName = null,
     Object? lastName = null,
+    Object? lastSeen = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? privacySettings = null,
+    Object? notificationSettings = null,
+    Object? securitySettings = null,
+    Object? encryptionSettings = null,
     Object? phoneNumber = freezed,
     Object? dateOfBirth = freezed,
     Object? profilePicture = freezed,
     Object? coverPhoto = freezed,
     Object? bio = freezed,
     Object? status = null,
-    Object? lastSeen = null,
     Object? isVerified = null,
-    Object? verificationToken = freezed,
-    Object? resetPasswordToken = freezed,
-    Object? resetPasswordExpires = freezed,
     Object? oauthProvider = freezed,
     Object? oauthId = freezed,
     Object? gender = freezed,
     Object? language = null,
     Object? country = freezed,
-    Object? privacySettings = null,
-    Object? notificationSettings = null,
-    Object? securitySettings = null,
-    Object? deviceTokens = null,
     Object? subscribedTopics = null,
     Object? contacts = null,
     Object? blockedUsers = null,
     Object? groups = null,
     Object? callHistory = null,
-    Object? createdAt = null,
-    Object? updatedAt = null,
     Object? isLocked = null,
-    Object? lockUntil = freezed,
-    Object? lockReason = freezed,
     Object? lockCount = null,
     Object? twoFactorEnabled = null,
+    Object? password = freezed,
+    Object? verificationToken = freezed,
+    Object? resetPasswordToken = freezed,
+    Object? resetPasswordExpires = freezed,
+    Object? lockUntil = freezed,
+    Object? lockReason = freezed,
     Object? twoFactorSecret = freezed,
     Object? twoFactorBackupCodes = null,
+    Object? deviceTokens = null,
     Object? credentials = null,
     Object? activeSessions = null,
     Object? publicKey = freezed,
     Object? privateKeyEncrypted = freezed,
     Object? keySalt = freezed,
-    Object? encryptionSettings = null,
   }) {
     return _then(_self.copyWith(
-      id: freezed == id
+      id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      password: freezed == password
-          ? _self.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String?,
       username: null == username
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
@@ -413,6 +419,34 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
+      lastSeen: null == lastSeen
+          ? _self.lastSeen
+          : lastSeen // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      createdAt: null == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      updatedAt: null == updatedAt
+          ? _self.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      privacySettings: null == privacySettings
+          ? _self.privacySettings
+          : privacySettings // ignore: cast_nullable_to_non_nullable
+              as PrivacySettings,
+      notificationSettings: null == notificationSettings
+          ? _self.notificationSettings
+          : notificationSettings // ignore: cast_nullable_to_non_nullable
+              as NotificationSettings,
+      securitySettings: null == securitySettings
+          ? _self.securitySettings
+          : securitySettings // ignore: cast_nullable_to_non_nullable
+              as SecuritySettings,
+      encryptionSettings: null == encryptionSettings
+          ? _self.encryptionSettings
+          : encryptionSettings // ignore: cast_nullable_to_non_nullable
+              as EncryptionSettings,
       phoneNumber: freezed == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -437,26 +471,10 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as String,
-      lastSeen: null == lastSeen
-          ? _self.lastSeen
-          : lastSeen // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       isVerified: null == isVerified
           ? _self.isVerified
           : isVerified // ignore: cast_nullable_to_non_nullable
               as bool,
-      verificationToken: freezed == verificationToken
-          ? _self.verificationToken
-          : verificationToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-      resetPasswordToken: freezed == resetPasswordToken
-          ? _self.resetPasswordToken
-          : resetPasswordToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-      resetPasswordExpires: freezed == resetPasswordExpires
-          ? _self.resetPasswordExpires
-          : resetPasswordExpires // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
       oauthProvider: freezed == oauthProvider
           ? _self.oauthProvider
           : oauthProvider // ignore: cast_nullable_to_non_nullable
@@ -477,22 +495,6 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.country
           : country // ignore: cast_nullable_to_non_nullable
               as String?,
-      privacySettings: null == privacySettings
-          ? _self.privacySettings
-          : privacySettings // ignore: cast_nullable_to_non_nullable
-              as PrivacySettings,
-      notificationSettings: null == notificationSettings
-          ? _self.notificationSettings
-          : notificationSettings // ignore: cast_nullable_to_non_nullable
-              as NotificationSettings,
-      securitySettings: null == securitySettings
-          ? _self.securitySettings
-          : securitySettings // ignore: cast_nullable_to_non_nullable
-              as SecuritySettings,
-      deviceTokens: null == deviceTokens
-          ? _self.deviceTokens
-          : deviceTokens // ignore: cast_nullable_to_non_nullable
-              as List<DeviceToken>,
       subscribedTopics: null == subscribedTopics
           ? _self.subscribedTopics
           : subscribedTopics // ignore: cast_nullable_to_non_nullable
@@ -513,26 +515,10 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.callHistory
           : callHistory // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      createdAt: null == createdAt
-          ? _self.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      updatedAt: null == updatedAt
-          ? _self.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       isLocked: null == isLocked
           ? _self.isLocked
           : isLocked // ignore: cast_nullable_to_non_nullable
               as bool,
-      lockUntil: freezed == lockUntil
-          ? _self.lockUntil
-          : lockUntil // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      lockReason: freezed == lockReason
-          ? _self.lockReason
-          : lockReason // ignore: cast_nullable_to_non_nullable
-              as String?,
       lockCount: null == lockCount
           ? _self.lockCount
           : lockCount // ignore: cast_nullable_to_non_nullable
@@ -541,6 +527,30 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.twoFactorEnabled
           : twoFactorEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String?,
+      verificationToken: freezed == verificationToken
+          ? _self.verificationToken
+          : verificationToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      resetPasswordToken: freezed == resetPasswordToken
+          ? _self.resetPasswordToken
+          : resetPasswordToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      resetPasswordExpires: freezed == resetPasswordExpires
+          ? _self.resetPasswordExpires
+          : resetPasswordExpires // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      lockUntil: freezed == lockUntil
+          ? _self.lockUntil
+          : lockUntil // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      lockReason: freezed == lockReason
+          ? _self.lockReason
+          : lockReason // ignore: cast_nullable_to_non_nullable
+              as String?,
       twoFactorSecret: freezed == twoFactorSecret
           ? _self.twoFactorSecret
           : twoFactorSecret // ignore: cast_nullable_to_non_nullable
@@ -549,6 +559,10 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.twoFactorBackupCodes
           : twoFactorBackupCodes // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      deviceTokens: null == deviceTokens
+          ? _self.deviceTokens
+          : deviceTokens // ignore: cast_nullable_to_non_nullable
+              as List<DeviceToken>,
       credentials: null == credentials
           ? _self.credentials
           : credentials // ignore: cast_nullable_to_non_nullable
@@ -569,10 +583,6 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
           ? _self.keySalt
           : keySalt // ignore: cast_nullable_to_non_nullable
               as String?,
-      encryptionSettings: null == encryptionSettings
-          ? _self.encryptionSettings
-          : encryptionSettings // ignore: cast_nullable_to_non_nullable
-              as EncryptionSettings,
     ));
   }
 
@@ -622,164 +632,160 @@ class _$UserCopyWithImpl<$Res> implements $UserCopyWith<$Res> {
 @JsonSerializable()
 @HiveField(0)
 class _User implements User {
-  _User(
-      {@HiveField(1) required this.id,
+  const _User(
+      {@HiveField(1) @JsonKey(name: '_id') required this.id,
       @HiveField(2) required this.email,
-      @HiveField(3) this.password,
-      @HiveField(4) required this.username,
-      @HiveField(5) required this.firstName,
-      @HiveField(6) required this.lastName,
-      @HiveField(7) this.phoneNumber,
-      @HiveField(8) this.dateOfBirth,
-      @HiveField(9) this.profilePicture,
-      @HiveField(10) this.coverPhoto,
-      @HiveField(11) this.bio,
-      @HiveField(12) this.status = 'offline',
-      @HiveField(13) required this.lastSeen,
-      @HiveField(14) this.isVerified = false,
-      @HiveField(15) this.verificationToken,
-      @HiveField(16) this.resetPasswordToken,
-      @HiveField(17) this.resetPasswordExpires,
-      @HiveField(18) this.oauthProvider = null,
-      @HiveField(19) this.oauthId,
-      @HiveField(20) this.gender = null,
-      @HiveField(21) this.language = 'en',
-      @HiveField(22) this.country,
-      @HiveField(23) required this.privacySettings,
-      @HiveField(24) required this.notificationSettings,
-      @HiveField(25) required this.securitySettings,
-      @HiveField(26)
-      @UserDeviceTokenConverter()
-      required final List<DeviceToken> deviceTokens,
-      @HiveField(27) final List<String> subscribedTopics = const [],
-      @HiveField(28) final List<String> contacts = const [],
-      @HiveField(29) final List<String> blockedUsers = const [],
-      @HiveField(30) final List<String> groups = const [],
-      @HiveField(31) final List<String> callHistory = const [],
-      @HiveField(32) required this.createdAt,
-      @HiveField(33) required this.updatedAt,
-      @HiveField(34) this.isLocked = false,
-      @HiveField(35) this.lockUntil,
-      @HiveField(36) this.lockReason = null,
-      @HiveField(37) this.lockCount = 0,
-      @HiveField(38) this.twoFactorEnabled = false,
+      @HiveField(3) required this.username,
+      @HiveField(4) required this.firstName,
+      @HiveField(5) required this.lastName,
+      @HiveField(6) @Iso8601DateTimeConverter() required this.lastSeen,
+      @HiveField(7) @Iso8601DateTimeConverter() required this.createdAt,
+      @HiveField(8) @Iso8601DateTimeConverter() required this.updatedAt,
+      @HiveField(9) required this.privacySettings,
+      @HiveField(10) required this.notificationSettings,
+      @HiveField(11) required this.securitySettings,
+      @HiveField(12) required this.encryptionSettings,
+      @HiveField(13) this.phoneNumber,
+      @HiveField(14) @NullableIso8601DateTimeConverter() this.dateOfBirth,
+      @HiveField(15) this.profilePicture,
+      @HiveField(16) this.coverPhoto,
+      @HiveField(17) this.bio,
+      @HiveField(18) this.status = 'offline',
+      @HiveField(19) this.isVerified = false,
+      @HiveField(20) this.oauthProvider,
+      @HiveField(21) this.oauthId,
+      @HiveField(22) this.gender,
+      @HiveField(23) this.language = 'en',
+      @HiveField(24) this.country,
+      @HiveField(25) final List<String> subscribedTopics = const [],
+      @HiveField(26) final List<String> contacts = const [],
+      @HiveField(27) final List<String> blockedUsers = const [],
+      @HiveField(28) final List<String> groups = const [],
+      @HiveField(29) final List<String> callHistory = const [],
+      @HiveField(30) this.isLocked = false,
+      @HiveField(31) this.lockCount = 0,
+      @HiveField(32) this.twoFactorEnabled = false,
+      @HiveField(33) this.password,
+      @HiveField(34) this.verificationToken,
+      @HiveField(35) this.resetPasswordToken,
+      @HiveField(36)
+      @NullableIso8601DateTimeConverter()
+      this.resetPasswordExpires,
+      @HiveField(37) @NullableIso8601DateTimeConverter() this.lockUntil,
+      @HiveField(38) this.lockReason,
       @HiveField(39) this.twoFactorSecret,
       @HiveField(40) final List<String> twoFactorBackupCodes = const [],
       @HiveField(41)
-      @UserCredentialConverter()
-      required final List<Credential> credentials,
+      @UserDeviceTokenConverter()
+      final List<DeviceToken> deviceTokens = const [],
       @HiveField(42)
+      @UserCredentialConverter()
+      final List<Credential> credentials = const [],
+      @HiveField(43)
       @UserActiveSessionConverter()
-      required final List<ActiveSession> activeSessions,
-      @HiveField(43) this.publicKey,
-      @HiveField(44) this.privateKeyEncrypted,
-      @HiveField(45) this.keySalt,
-      @HiveField(46) required this.encryptionSettings})
-      : _deviceTokens = deviceTokens,
-        _subscribedTopics = subscribedTopics,
+      final List<ActiveSession> activeSessions = const [],
+      @HiveField(44) this.publicKey,
+      @HiveField(45) this.privateKeyEncrypted,
+      @HiveField(46) this.keySalt})
+      : _subscribedTopics = subscribedTopics,
         _contacts = contacts,
         _blockedUsers = blockedUsers,
         _groups = groups,
         _callHistory = callHistory,
         _twoFactorBackupCodes = twoFactorBackupCodes,
+        _deviceTokens = deviceTokens,
         _credentials = credentials,
         _activeSessions = activeSessions;
   factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
+// === REQUIRED FIELDS ===
   @override
   @HiveField(1)
-  final String? id;
+  @JsonKey(name: '_id')
+  final String id;
   @override
   @HiveField(2)
   final String email;
   @override
   @HiveField(3)
-  final String? password;
-  @override
-  @HiveField(4)
   final String username;
   @override
-  @HiveField(5)
+  @HiveField(4)
   final String firstName;
   @override
-  @HiveField(6)
+  @HiveField(5)
   final String lastName;
   @override
+  @HiveField(6)
+  @Iso8601DateTimeConverter()
+  final DateTime lastSeen;
+  @override
   @HiveField(7)
-  final String? phoneNumber;
+  @Iso8601DateTimeConverter()
+  final DateTime createdAt;
   @override
   @HiveField(8)
-  final DateTime? dateOfBirth;
+  @Iso8601DateTimeConverter()
+  final DateTime updatedAt;
   @override
   @HiveField(9)
-  final String? profilePicture;
+  final PrivacySettings privacySettings;
   @override
   @HiveField(10)
-  final String? coverPhoto;
+  final NotificationSettings notificationSettings;
   @override
   @HiveField(11)
+  final SecuritySettings securitySettings;
+  @override
+  @HiveField(12)
+  final EncryptionSettings encryptionSettings;
+// === OPTIONAL FIELDS ===
+  @override
+  @HiveField(13)
+  final String? phoneNumber;
+  @override
+  @HiveField(14)
+  @NullableIso8601DateTimeConverter()
+  final DateTime? dateOfBirth;
+  @override
+  @HiveField(15)
+  final String? profilePicture;
+  @override
+  @HiveField(16)
+  final String? coverPhoto;
+  @override
+  @HiveField(17)
   final String? bio;
   @override
   @JsonKey()
-  @HiveField(12)
+  @HiveField(18)
   final String status;
   @override
-  @HiveField(13)
-  final DateTime lastSeen;
-  @override
   @JsonKey()
-  @HiveField(14)
+  @HiveField(19)
   final bool isVerified;
   @override
-  @HiveField(15)
-  final String? verificationToken;
-  @override
-  @HiveField(16)
-  final String? resetPasswordToken;
-  @override
-  @HiveField(17)
-  final DateTime? resetPasswordExpires;
-  @override
-  @JsonKey()
-  @HiveField(18)
+  @HiveField(20)
   final String? oauthProvider;
   @override
-  @HiveField(19)
+  @HiveField(21)
   final String? oauthId;
   @override
-  @JsonKey()
-  @HiveField(20)
+  @HiveField(22)
   final String? gender;
   @override
   @JsonKey()
-  @HiveField(21)
+  @HiveField(23)
   final String language;
   @override
-  @HiveField(22)
-  final String? country;
-  @override
-  @HiveField(23)
-  final PrivacySettings privacySettings;
-  @override
   @HiveField(24)
-  final NotificationSettings notificationSettings;
-  @override
-  @HiveField(25)
-  final SecuritySettings securitySettings;
-  final List<DeviceToken> _deviceTokens;
-  @override
-  @HiveField(26)
-  @UserDeviceTokenConverter()
-  List<DeviceToken> get deviceTokens {
-    if (_deviceTokens is EqualUnmodifiableListView) return _deviceTokens;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_deviceTokens);
-  }
-
+  final String? country;
+// === LISTS ===
   final List<String> _subscribedTopics;
+// === LISTS ===
   @override
   @JsonKey()
-  @HiveField(27)
+  @HiveField(25)
   List<String> get subscribedTopics {
     if (_subscribedTopics is EqualUnmodifiableListView)
       return _subscribedTopics;
@@ -790,7 +796,7 @@ class _User implements User {
   final List<String> _contacts;
   @override
   @JsonKey()
-  @HiveField(28)
+  @HiveField(26)
   List<String> get contacts {
     if (_contacts is EqualUnmodifiableListView) return _contacts;
     // ignore: implicit_dynamic_type
@@ -800,7 +806,7 @@ class _User implements User {
   final List<String> _blockedUsers;
   @override
   @JsonKey()
-  @HiveField(29)
+  @HiveField(27)
   List<String> get blockedUsers {
     if (_blockedUsers is EqualUnmodifiableListView) return _blockedUsers;
     // ignore: implicit_dynamic_type
@@ -810,7 +816,7 @@ class _User implements User {
   final List<String> _groups;
   @override
   @JsonKey()
-  @HiveField(30)
+  @HiveField(28)
   List<String> get groups {
     if (_groups is EqualUnmodifiableListView) return _groups;
     // ignore: implicit_dynamic_type
@@ -820,38 +826,47 @@ class _User implements User {
   final List<String> _callHistory;
   @override
   @JsonKey()
-  @HiveField(31)
+  @HiveField(29)
   List<String> get callHistory {
     if (_callHistory is EqualUnmodifiableListView) return _callHistory;
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_callHistory);
   }
 
-  @override
-  @HiveField(32)
-  final DateTime createdAt;
-  @override
-  @HiveField(33)
-  final DateTime updatedAt;
+// === SECURITY FIELDS ===
   @override
   @JsonKey()
-  @HiveField(34)
+  @HiveField(30)
   final bool isLocked;
   @override
-  @HiveField(35)
-  final DateTime? lockUntil;
-  @override
   @JsonKey()
-  @HiveField(36)
-  final String? lockReason;
-  @override
-  @JsonKey()
-  @HiveField(37)
+  @HiveField(31)
   final int lockCount;
   @override
   @JsonKey()
-  @HiveField(38)
+  @HiveField(32)
   final bool twoFactorEnabled;
+// === NOT IN API - FOR LOCAL USE ONLY ===
+  @override
+  @HiveField(33)
+  final String? password;
+  @override
+  @HiveField(34)
+  final String? verificationToken;
+  @override
+  @HiveField(35)
+  final String? resetPasswordToken;
+  @override
+  @HiveField(36)
+  @NullableIso8601DateTimeConverter()
+  final DateTime? resetPasswordExpires;
+  @override
+  @HiveField(37)
+  @NullableIso8601DateTimeConverter()
+  final DateTime? lockUntil;
+  @override
+  @HiveField(38)
+  final String? lockReason;
   @override
   @HiveField(39)
   final String? twoFactorSecret;
@@ -866,9 +881,23 @@ class _User implements User {
     return EqualUnmodifiableListView(_twoFactorBackupCodes);
   }
 
+// === COMPLEX LISTS ===
+  final List<DeviceToken> _deviceTokens;
+// === COMPLEX LISTS ===
+  @override
+  @JsonKey()
+  @HiveField(41)
+  @UserDeviceTokenConverter()
+  List<DeviceToken> get deviceTokens {
+    if (_deviceTokens is EqualUnmodifiableListView) return _deviceTokens;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_deviceTokens);
+  }
+
   final List<Credential> _credentials;
   @override
-  @HiveField(41)
+  @JsonKey()
+  @HiveField(42)
   @UserCredentialConverter()
   List<Credential> get credentials {
     if (_credentials is EqualUnmodifiableListView) return _credentials;
@@ -878,7 +907,8 @@ class _User implements User {
 
   final List<ActiveSession> _activeSessions;
   @override
-  @HiveField(42)
+  @JsonKey()
+  @HiveField(43)
   @UserActiveSessionConverter()
   List<ActiveSession> get activeSessions {
     if (_activeSessions is EqualUnmodifiableListView) return _activeSessions;
@@ -886,18 +916,16 @@ class _User implements User {
     return EqualUnmodifiableListView(_activeSessions);
   }
 
-  @override
-  @HiveField(43)
-  final String? publicKey;
+// === ENCRYPTION KEYS ===
   @override
   @HiveField(44)
-  final String? privateKeyEncrypted;
+  final String? publicKey;
   @override
   @HiveField(45)
-  final String? keySalt;
+  final String? privateKeyEncrypted;
   @override
   @HiveField(46)
-  final EncryptionSettings encryptionSettings;
+  final String? keySalt;
 
   /// Create a copy of User
   /// with the given fields replaced by the non-null parameter values.
@@ -921,14 +949,26 @@ class _User implements User {
             other is _User &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.email, email) || other.email == email) &&
-            (identical(other.password, password) ||
-                other.password == password) &&
             (identical(other.username, username) ||
                 other.username == username) &&
             (identical(other.firstName, firstName) ||
                 other.firstName == firstName) &&
             (identical(other.lastName, lastName) ||
                 other.lastName == lastName) &&
+            (identical(other.lastSeen, lastSeen) ||
+                other.lastSeen == lastSeen) &&
+            (identical(other.createdAt, createdAt) ||
+                other.createdAt == createdAt) &&
+            (identical(other.updatedAt, updatedAt) ||
+                other.updatedAt == updatedAt) &&
+            (identical(other.privacySettings, privacySettings) ||
+                other.privacySettings == privacySettings) &&
+            (identical(other.notificationSettings, notificationSettings) ||
+                other.notificationSettings == notificationSettings) &&
+            (identical(other.securitySettings, securitySettings) ||
+                other.securitySettings == securitySettings) &&
+            (identical(other.encryptionSettings, encryptionSettings) ||
+                other.encryptionSettings == encryptionSettings) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.dateOfBirth, dateOfBirth) ||
@@ -939,16 +979,8 @@ class _User implements User {
                 other.coverPhoto == coverPhoto) &&
             (identical(other.bio, bio) || other.bio == bio) &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.lastSeen, lastSeen) ||
-                other.lastSeen == lastSeen) &&
             (identical(other.isVerified, isVerified) ||
                 other.isVerified == isVerified) &&
-            (identical(other.verificationToken, verificationToken) ||
-                other.verificationToken == verificationToken) &&
-            (identical(other.resetPasswordToken, resetPasswordToken) ||
-                other.resetPasswordToken == resetPasswordToken) &&
-            (identical(other.resetPasswordExpires, resetPasswordExpires) ||
-                other.resetPasswordExpires == resetPasswordExpires) &&
             (identical(other.oauthProvider, oauthProvider) ||
                 other.oauthProvider == oauthProvider) &&
             (identical(other.oauthId, oauthId) || other.oauthId == oauthId) &&
@@ -956,14 +988,6 @@ class _User implements User {
             (identical(other.language, language) ||
                 other.language == language) &&
             (identical(other.country, country) || other.country == country) &&
-            (identical(other.privacySettings, privacySettings) ||
-                other.privacySettings == privacySettings) &&
-            (identical(other.notificationSettings, notificationSettings) ||
-                other.notificationSettings == notificationSettings) &&
-            (identical(other.securitySettings, securitySettings) ||
-                other.securitySettings == securitySettings) &&
-            const DeepCollectionEquality()
-                .equals(other._deviceTokens, _deviceTokens) &&
             const DeepCollectionEquality()
                 .equals(other._subscribedTopics, _subscribedTopics) &&
             const DeepCollectionEquality().equals(other._contacts, _contacts) &&
@@ -972,24 +996,30 @@ class _User implements User {
             const DeepCollectionEquality().equals(other._groups, _groups) &&
             const DeepCollectionEquality()
                 .equals(other._callHistory, _callHistory) &&
-            (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt) &&
-            (identical(other.updatedAt, updatedAt) ||
-                other.updatedAt == updatedAt) &&
             (identical(other.isLocked, isLocked) ||
                 other.isLocked == isLocked) &&
-            (identical(other.lockUntil, lockUntil) ||
-                other.lockUntil == lockUntil) &&
-            (identical(other.lockReason, lockReason) ||
-                other.lockReason == lockReason) &&
             (identical(other.lockCount, lockCount) ||
                 other.lockCount == lockCount) &&
             (identical(other.twoFactorEnabled, twoFactorEnabled) ||
                 other.twoFactorEnabled == twoFactorEnabled) &&
+            (identical(other.password, password) ||
+                other.password == password) &&
+            (identical(other.verificationToken, verificationToken) ||
+                other.verificationToken == verificationToken) &&
+            (identical(other.resetPasswordToken, resetPasswordToken) ||
+                other.resetPasswordToken == resetPasswordToken) &&
+            (identical(other.resetPasswordExpires, resetPasswordExpires) ||
+                other.resetPasswordExpires == resetPasswordExpires) &&
+            (identical(other.lockUntil, lockUntil) ||
+                other.lockUntil == lockUntil) &&
+            (identical(other.lockReason, lockReason) ||
+                other.lockReason == lockReason) &&
             (identical(other.twoFactorSecret, twoFactorSecret) ||
                 other.twoFactorSecret == twoFactorSecret) &&
             const DeepCollectionEquality()
                 .equals(other._twoFactorBackupCodes, _twoFactorBackupCodes) &&
+            const DeepCollectionEquality()
+                .equals(other._deviceTokens, _deviceTokens) &&
             const DeepCollectionEquality()
                 .equals(other._credentials, _credentials) &&
             const DeepCollectionEquality()
@@ -998,9 +1028,7 @@ class _User implements User {
                 other.publicKey == publicKey) &&
             (identical(other.privateKeyEncrypted, privateKeyEncrypted) ||
                 other.privateKeyEncrypted == privateKeyEncrypted) &&
-            (identical(other.keySalt, keySalt) || other.keySalt == keySalt) &&
-            (identical(other.encryptionSettings, encryptionSettings) ||
-                other.encryptionSettings == encryptionSettings));
+            (identical(other.keySalt, keySalt) || other.keySalt == keySalt));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1009,55 +1037,55 @@ class _User implements User {
         runtimeType,
         id,
         email,
-        password,
         username,
         firstName,
         lastName,
+        lastSeen,
+        createdAt,
+        updatedAt,
+        privacySettings,
+        notificationSettings,
+        securitySettings,
+        encryptionSettings,
         phoneNumber,
         dateOfBirth,
         profilePicture,
         coverPhoto,
         bio,
         status,
-        lastSeen,
         isVerified,
-        verificationToken,
-        resetPasswordToken,
-        resetPasswordExpires,
         oauthProvider,
         oauthId,
         gender,
         language,
         country,
-        privacySettings,
-        notificationSettings,
-        securitySettings,
-        const DeepCollectionEquality().hash(_deviceTokens),
         const DeepCollectionEquality().hash(_subscribedTopics),
         const DeepCollectionEquality().hash(_contacts),
         const DeepCollectionEquality().hash(_blockedUsers),
         const DeepCollectionEquality().hash(_groups),
         const DeepCollectionEquality().hash(_callHistory),
-        createdAt,
-        updatedAt,
         isLocked,
-        lockUntil,
-        lockReason,
         lockCount,
         twoFactorEnabled,
+        password,
+        verificationToken,
+        resetPasswordToken,
+        resetPasswordExpires,
+        lockUntil,
+        lockReason,
         twoFactorSecret,
         const DeepCollectionEquality().hash(_twoFactorBackupCodes),
+        const DeepCollectionEquality().hash(_deviceTokens),
         const DeepCollectionEquality().hash(_credentials),
         const DeepCollectionEquality().hash(_activeSessions),
         publicKey,
         privateKeyEncrypted,
-        keySalt,
-        encryptionSettings
+        keySalt
       ]);
 
   @override
   String toString() {
-    return 'User(id: $id, email: $email, password: $password, username: $username, firstName: $firstName, lastName: $lastName, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, profilePicture: $profilePicture, coverPhoto: $coverPhoto, bio: $bio, status: $status, lastSeen: $lastSeen, isVerified: $isVerified, verificationToken: $verificationToken, resetPasswordToken: $resetPasswordToken, resetPasswordExpires: $resetPasswordExpires, oauthProvider: $oauthProvider, oauthId: $oauthId, gender: $gender, language: $language, country: $country, privacySettings: $privacySettings, notificationSettings: $notificationSettings, securitySettings: $securitySettings, deviceTokens: $deviceTokens, subscribedTopics: $subscribedTopics, contacts: $contacts, blockedUsers: $blockedUsers, groups: $groups, callHistory: $callHistory, createdAt: $createdAt, updatedAt: $updatedAt, isLocked: $isLocked, lockUntil: $lockUntil, lockReason: $lockReason, lockCount: $lockCount, twoFactorEnabled: $twoFactorEnabled, twoFactorSecret: $twoFactorSecret, twoFactorBackupCodes: $twoFactorBackupCodes, credentials: $credentials, activeSessions: $activeSessions, publicKey: $publicKey, privateKeyEncrypted: $privateKeyEncrypted, keySalt: $keySalt, encryptionSettings: $encryptionSettings)';
+    return 'User(id: $id, email: $email, username: $username, firstName: $firstName, lastName: $lastName, lastSeen: $lastSeen, createdAt: $createdAt, updatedAt: $updatedAt, privacySettings: $privacySettings, notificationSettings: $notificationSettings, securitySettings: $securitySettings, encryptionSettings: $encryptionSettings, phoneNumber: $phoneNumber, dateOfBirth: $dateOfBirth, profilePicture: $profilePicture, coverPhoto: $coverPhoto, bio: $bio, status: $status, isVerified: $isVerified, oauthProvider: $oauthProvider, oauthId: $oauthId, gender: $gender, language: $language, country: $country, subscribedTopics: $subscribedTopics, contacts: $contacts, blockedUsers: $blockedUsers, groups: $groups, callHistory: $callHistory, isLocked: $isLocked, lockCount: $lockCount, twoFactorEnabled: $twoFactorEnabled, password: $password, verificationToken: $verificationToken, resetPasswordToken: $resetPasswordToken, resetPasswordExpires: $resetPasswordExpires, lockUntil: $lockUntil, lockReason: $lockReason, twoFactorSecret: $twoFactorSecret, twoFactorBackupCodes: $twoFactorBackupCodes, deviceTokens: $deviceTokens, credentials: $credentials, activeSessions: $activeSessions, publicKey: $publicKey, privateKeyEncrypted: $privateKeyEncrypted, keySalt: $keySalt)';
   }
 }
 
@@ -1068,54 +1096,56 @@ abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
   @override
   @useResult
   $Res call(
-      {@HiveField(1) String? id,
+      {@HiveField(1) @JsonKey(name: '_id') String id,
       @HiveField(2) String email,
-      @HiveField(3) String? password,
-      @HiveField(4) String username,
-      @HiveField(5) String firstName,
-      @HiveField(6) String lastName,
-      @HiveField(7) String? phoneNumber,
-      @HiveField(8) DateTime? dateOfBirth,
-      @HiveField(9) String? profilePicture,
-      @HiveField(10) String? coverPhoto,
-      @HiveField(11) String? bio,
-      @HiveField(12) String status,
-      @HiveField(13) DateTime lastSeen,
-      @HiveField(14) bool isVerified,
-      @HiveField(15) String? verificationToken,
-      @HiveField(16) String? resetPasswordToken,
-      @HiveField(17) DateTime? resetPasswordExpires,
-      @HiveField(18) String? oauthProvider,
-      @HiveField(19) String? oauthId,
-      @HiveField(20) String? gender,
-      @HiveField(21) String language,
-      @HiveField(22) String? country,
-      @HiveField(23) PrivacySettings privacySettings,
-      @HiveField(24) NotificationSettings notificationSettings,
-      @HiveField(25) SecuritySettings securitySettings,
-      @HiveField(26) @UserDeviceTokenConverter() List<DeviceToken> deviceTokens,
-      @HiveField(27) List<String> subscribedTopics,
-      @HiveField(28) List<String> contacts,
-      @HiveField(29) List<String> blockedUsers,
-      @HiveField(30) List<String> groups,
-      @HiveField(31) List<String> callHistory,
-      @HiveField(32) DateTime createdAt,
-      @HiveField(33) DateTime updatedAt,
-      @HiveField(34) bool isLocked,
-      @HiveField(35) DateTime? lockUntil,
-      @HiveField(36) String? lockReason,
-      @HiveField(37) int lockCount,
-      @HiveField(38) bool twoFactorEnabled,
+      @HiveField(3) String username,
+      @HiveField(4) String firstName,
+      @HiveField(5) String lastName,
+      @HiveField(6) @Iso8601DateTimeConverter() DateTime lastSeen,
+      @HiveField(7) @Iso8601DateTimeConverter() DateTime createdAt,
+      @HiveField(8) @Iso8601DateTimeConverter() DateTime updatedAt,
+      @HiveField(9) PrivacySettings privacySettings,
+      @HiveField(10) NotificationSettings notificationSettings,
+      @HiveField(11) SecuritySettings securitySettings,
+      @HiveField(12) EncryptionSettings encryptionSettings,
+      @HiveField(13) String? phoneNumber,
+      @HiveField(14) @NullableIso8601DateTimeConverter() DateTime? dateOfBirth,
+      @HiveField(15) String? profilePicture,
+      @HiveField(16) String? coverPhoto,
+      @HiveField(17) String? bio,
+      @HiveField(18) String status,
+      @HiveField(19) bool isVerified,
+      @HiveField(20) String? oauthProvider,
+      @HiveField(21) String? oauthId,
+      @HiveField(22) String? gender,
+      @HiveField(23) String language,
+      @HiveField(24) String? country,
+      @HiveField(25) List<String> subscribedTopics,
+      @HiveField(26) List<String> contacts,
+      @HiveField(27) List<String> blockedUsers,
+      @HiveField(28) List<String> groups,
+      @HiveField(29) List<String> callHistory,
+      @HiveField(30) bool isLocked,
+      @HiveField(31) int lockCount,
+      @HiveField(32) bool twoFactorEnabled,
+      @HiveField(33) String? password,
+      @HiveField(34) String? verificationToken,
+      @HiveField(35) String? resetPasswordToken,
+      @HiveField(36)
+      @NullableIso8601DateTimeConverter()
+      DateTime? resetPasswordExpires,
+      @HiveField(37) @NullableIso8601DateTimeConverter() DateTime? lockUntil,
+      @HiveField(38) String? lockReason,
       @HiveField(39) String? twoFactorSecret,
       @HiveField(40) List<String> twoFactorBackupCodes,
-      @HiveField(41) @UserCredentialConverter() List<Credential> credentials,
-      @HiveField(42)
+      @HiveField(41) @UserDeviceTokenConverter() List<DeviceToken> deviceTokens,
+      @HiveField(42) @UserCredentialConverter() List<Credential> credentials,
+      @HiveField(43)
       @UserActiveSessionConverter()
       List<ActiveSession> activeSessions,
-      @HiveField(43) String? publicKey,
-      @HiveField(44) String? privateKeyEncrypted,
-      @HiveField(45) String? keySalt,
-      @HiveField(46) EncryptionSettings encryptionSettings});
+      @HiveField(44) String? publicKey,
+      @HiveField(45) String? privateKeyEncrypted,
+      @HiveField(46) String? keySalt});
 
   @override
   $PrivacySettingsCopyWith<$Res> get privacySettings;
@@ -1139,66 +1169,62 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
   @override
   @pragma('vm:prefer-inline')
   $Res call({
-    Object? id = freezed,
+    Object? id = null,
     Object? email = null,
-    Object? password = freezed,
     Object? username = null,
     Object? firstName = null,
     Object? lastName = null,
+    Object? lastSeen = null,
+    Object? createdAt = null,
+    Object? updatedAt = null,
+    Object? privacySettings = null,
+    Object? notificationSettings = null,
+    Object? securitySettings = null,
+    Object? encryptionSettings = null,
     Object? phoneNumber = freezed,
     Object? dateOfBirth = freezed,
     Object? profilePicture = freezed,
     Object? coverPhoto = freezed,
     Object? bio = freezed,
     Object? status = null,
-    Object? lastSeen = null,
     Object? isVerified = null,
-    Object? verificationToken = freezed,
-    Object? resetPasswordToken = freezed,
-    Object? resetPasswordExpires = freezed,
     Object? oauthProvider = freezed,
     Object? oauthId = freezed,
     Object? gender = freezed,
     Object? language = null,
     Object? country = freezed,
-    Object? privacySettings = null,
-    Object? notificationSettings = null,
-    Object? securitySettings = null,
-    Object? deviceTokens = null,
     Object? subscribedTopics = null,
     Object? contacts = null,
     Object? blockedUsers = null,
     Object? groups = null,
     Object? callHistory = null,
-    Object? createdAt = null,
-    Object? updatedAt = null,
     Object? isLocked = null,
-    Object? lockUntil = freezed,
-    Object? lockReason = freezed,
     Object? lockCount = null,
     Object? twoFactorEnabled = null,
+    Object? password = freezed,
+    Object? verificationToken = freezed,
+    Object? resetPasswordToken = freezed,
+    Object? resetPasswordExpires = freezed,
+    Object? lockUntil = freezed,
+    Object? lockReason = freezed,
     Object? twoFactorSecret = freezed,
     Object? twoFactorBackupCodes = null,
+    Object? deviceTokens = null,
     Object? credentials = null,
     Object? activeSessions = null,
     Object? publicKey = freezed,
     Object? privateKeyEncrypted = freezed,
     Object? keySalt = freezed,
-    Object? encryptionSettings = null,
   }) {
     return _then(_User(
-      id: freezed == id
+      id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
               as String,
-      password: freezed == password
-          ? _self.password
-          : password // ignore: cast_nullable_to_non_nullable
-              as String?,
       username: null == username
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
@@ -1211,6 +1237,34 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
+      lastSeen: null == lastSeen
+          ? _self.lastSeen
+          : lastSeen // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      createdAt: null == createdAt
+          ? _self.createdAt
+          : createdAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      updatedAt: null == updatedAt
+          ? _self.updatedAt
+          : updatedAt // ignore: cast_nullable_to_non_nullable
+              as DateTime,
+      privacySettings: null == privacySettings
+          ? _self.privacySettings
+          : privacySettings // ignore: cast_nullable_to_non_nullable
+              as PrivacySettings,
+      notificationSettings: null == notificationSettings
+          ? _self.notificationSettings
+          : notificationSettings // ignore: cast_nullable_to_non_nullable
+              as NotificationSettings,
+      securitySettings: null == securitySettings
+          ? _self.securitySettings
+          : securitySettings // ignore: cast_nullable_to_non_nullable
+              as SecuritySettings,
+      encryptionSettings: null == encryptionSettings
+          ? _self.encryptionSettings
+          : encryptionSettings // ignore: cast_nullable_to_non_nullable
+              as EncryptionSettings,
       phoneNumber: freezed == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -1235,26 +1289,10 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.status
           : status // ignore: cast_nullable_to_non_nullable
               as String,
-      lastSeen: null == lastSeen
-          ? _self.lastSeen
-          : lastSeen // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       isVerified: null == isVerified
           ? _self.isVerified
           : isVerified // ignore: cast_nullable_to_non_nullable
               as bool,
-      verificationToken: freezed == verificationToken
-          ? _self.verificationToken
-          : verificationToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-      resetPasswordToken: freezed == resetPasswordToken
-          ? _self.resetPasswordToken
-          : resetPasswordToken // ignore: cast_nullable_to_non_nullable
-              as String?,
-      resetPasswordExpires: freezed == resetPasswordExpires
-          ? _self.resetPasswordExpires
-          : resetPasswordExpires // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
       oauthProvider: freezed == oauthProvider
           ? _self.oauthProvider
           : oauthProvider // ignore: cast_nullable_to_non_nullable
@@ -1275,22 +1313,6 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.country
           : country // ignore: cast_nullable_to_non_nullable
               as String?,
-      privacySettings: null == privacySettings
-          ? _self.privacySettings
-          : privacySettings // ignore: cast_nullable_to_non_nullable
-              as PrivacySettings,
-      notificationSettings: null == notificationSettings
-          ? _self.notificationSettings
-          : notificationSettings // ignore: cast_nullable_to_non_nullable
-              as NotificationSettings,
-      securitySettings: null == securitySettings
-          ? _self.securitySettings
-          : securitySettings // ignore: cast_nullable_to_non_nullable
-              as SecuritySettings,
-      deviceTokens: null == deviceTokens
-          ? _self._deviceTokens
-          : deviceTokens // ignore: cast_nullable_to_non_nullable
-              as List<DeviceToken>,
       subscribedTopics: null == subscribedTopics
           ? _self._subscribedTopics
           : subscribedTopics // ignore: cast_nullable_to_non_nullable
@@ -1311,26 +1333,10 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self._callHistory
           : callHistory // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      createdAt: null == createdAt
-          ? _self.createdAt
-          : createdAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      updatedAt: null == updatedAt
-          ? _self.updatedAt
-          : updatedAt // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       isLocked: null == isLocked
           ? _self.isLocked
           : isLocked // ignore: cast_nullable_to_non_nullable
               as bool,
-      lockUntil: freezed == lockUntil
-          ? _self.lockUntil
-          : lockUntil // ignore: cast_nullable_to_non_nullable
-              as DateTime?,
-      lockReason: freezed == lockReason
-          ? _self.lockReason
-          : lockReason // ignore: cast_nullable_to_non_nullable
-              as String?,
       lockCount: null == lockCount
           ? _self.lockCount
           : lockCount // ignore: cast_nullable_to_non_nullable
@@ -1339,6 +1345,30 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.twoFactorEnabled
           : twoFactorEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      password: freezed == password
+          ? _self.password
+          : password // ignore: cast_nullable_to_non_nullable
+              as String?,
+      verificationToken: freezed == verificationToken
+          ? _self.verificationToken
+          : verificationToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      resetPasswordToken: freezed == resetPasswordToken
+          ? _self.resetPasswordToken
+          : resetPasswordToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      resetPasswordExpires: freezed == resetPasswordExpires
+          ? _self.resetPasswordExpires
+          : resetPasswordExpires // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      lockUntil: freezed == lockUntil
+          ? _self.lockUntil
+          : lockUntil // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      lockReason: freezed == lockReason
+          ? _self.lockReason
+          : lockReason // ignore: cast_nullable_to_non_nullable
+              as String?,
       twoFactorSecret: freezed == twoFactorSecret
           ? _self.twoFactorSecret
           : twoFactorSecret // ignore: cast_nullable_to_non_nullable
@@ -1347,6 +1377,10 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self._twoFactorBackupCodes
           : twoFactorBackupCodes // ignore: cast_nullable_to_non_nullable
               as List<String>,
+      deviceTokens: null == deviceTokens
+          ? _self._deviceTokens
+          : deviceTokens // ignore: cast_nullable_to_non_nullable
+              as List<DeviceToken>,
       credentials: null == credentials
           ? _self._credentials
           : credentials // ignore: cast_nullable_to_non_nullable
@@ -1367,10 +1401,6 @@ class __$UserCopyWithImpl<$Res> implements _$UserCopyWith<$Res> {
           ? _self.keySalt
           : keySalt // ignore: cast_nullable_to_non_nullable
               as String?,
-      encryptionSettings: null == encryptionSettings
-          ? _self.encryptionSettings
-          : encryptionSettings // ignore: cast_nullable_to_non_nullable
-              as EncryptionSettings,
     ));
   }
 

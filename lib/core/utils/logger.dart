@@ -11,3 +11,5 @@ class _EnvironmentFilter extends LogFilter {
   @override
   bool shouldLog(LogEvent event) => AppConfig.enableLogging;
 }
+
+Logger getLogger(String name) => logger;

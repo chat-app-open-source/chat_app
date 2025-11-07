@@ -35,8 +35,10 @@ mixin _$Credential {
   @HiveField(9)
   bool get backedUp;
   @HiveField(10)
+  @Iso8601DateTimeConverter()
   DateTime get createdAt;
   @HiveField(11)
+  @NullableIso8601DateTimeConverter()
   DateTime? get lastUsed;
 
   /// Create a copy of Credential
@@ -113,8 +115,8 @@ abstract mixin class $CredentialCopyWith<$Res> {
       @HiveField(7) String webauthnUserID,
       @HiveField(8) String deviceTypeInternal,
       @HiveField(9) bool backedUp,
-      @HiveField(10) DateTime createdAt,
-      @HiveField(11) DateTime? lastUsed});
+      @HiveField(10) @Iso8601DateTimeConverter() DateTime createdAt,
+      @HiveField(11) @NullableIso8601DateTimeConverter() DateTime? lastUsed});
 }
 
 /// @nodoc
@@ -194,18 +196,18 @@ class _$CredentialCopyWithImpl<$Res> implements $CredentialCopyWith<$Res> {
 @JsonSerializable()
 @HiveField(0)
 class _Credential implements Credential {
-  _Credential(
+  const _Credential(
       {@HiveField(1) required this.id,
       @HiveField(2) @Uint8ListConverter() required this.publicKey,
       @HiveField(3) this.counter = 0,
       @HiveField(4) final List<String> transports = const [],
-      @HiveField(5) this.deviceType = 'web',
+      @HiveField(5) this.deviceType = 'android',
       @HiveField(6) this.deviceName = 'Unknown Device',
       @HiveField(7) required this.webauthnUserID,
       @HiveField(8) this.deviceTypeInternal = 'singleDevice',
       @HiveField(9) this.backedUp = false,
-      @HiveField(10) required this.createdAt,
-      @HiveField(11) this.lastUsed})
+      @HiveField(10) @Iso8601DateTimeConverter() required this.createdAt,
+      @HiveField(11) @NullableIso8601DateTimeConverter() this.lastUsed})
       : _transports = transports;
   factory _Credential.fromJson(Map<String, dynamic> json) =>
       _$CredentialFromJson(json);
@@ -252,9 +254,11 @@ class _Credential implements Credential {
   final bool backedUp;
   @override
   @HiveField(10)
+  @Iso8601DateTimeConverter()
   final DateTime createdAt;
   @override
   @HiveField(11)
+  @NullableIso8601DateTimeConverter()
   final DateTime? lastUsed;
 
   /// Create a copy of Credential
@@ -338,8 +342,8 @@ abstract mixin class _$CredentialCopyWith<$Res>
       @HiveField(7) String webauthnUserID,
       @HiveField(8) String deviceTypeInternal,
       @HiveField(9) bool backedUp,
-      @HiveField(10) DateTime createdAt,
-      @HiveField(11) DateTime? lastUsed});
+      @HiveField(10) @Iso8601DateTimeConverter() DateTime createdAt,
+      @HiveField(11) @NullableIso8601DateTimeConverter() DateTime? lastUsed});
 }
 
 /// @nodoc

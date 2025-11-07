@@ -20,6 +20,7 @@ mixin _$DeviceToken {
   @HiveField(2)
   String get platform;
   @HiveField(3)
+  @Iso8601DateTimeConverter()
   DateTime get createdAt;
 
   /// Create a copy of DeviceToken
@@ -63,7 +64,7 @@ abstract mixin class $DeviceTokenCopyWith<$Res> {
   $Res call(
       {@HiveField(1) String token,
       @HiveField(2) String platform,
-      @HiveField(3) DateTime createdAt});
+      @HiveField(3) @Iso8601DateTimeConverter() DateTime createdAt});
 }
 
 /// @nodoc
@@ -103,10 +104,10 @@ class _$DeviceTokenCopyWithImpl<$Res> implements $DeviceTokenCopyWith<$Res> {
 @JsonSerializable()
 @HiveField(0)
 class _DeviceToken implements DeviceToken {
-  _DeviceToken(
+  const _DeviceToken(
       {@HiveField(1) required this.token,
       @HiveField(2) required this.platform,
-      @HiveField(3) required this.createdAt});
+      @HiveField(3) @Iso8601DateTimeConverter() required this.createdAt});
   factory _DeviceToken.fromJson(Map<String, dynamic> json) =>
       _$DeviceTokenFromJson(json);
 
@@ -118,6 +119,7 @@ class _DeviceToken implements DeviceToken {
   final String platform;
   @override
   @HiveField(3)
+  @Iso8601DateTimeConverter()
   final DateTime createdAt;
 
   /// Create a copy of DeviceToken
@@ -168,7 +170,7 @@ abstract mixin class _$DeviceTokenCopyWith<$Res>
   $Res call(
       {@HiveField(1) String token,
       @HiveField(2) String platform,
-      @HiveField(3) DateTime createdAt});
+      @HiveField(3) @Iso8601DateTimeConverter() DateTime createdAt});
 }
 
 /// @nodoc

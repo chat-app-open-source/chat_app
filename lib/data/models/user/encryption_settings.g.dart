@@ -53,14 +53,16 @@ class EncryptionSettingsAdapter extends TypeAdapter<EncryptionSettings> {
 _EncryptionSettings _$EncryptionSettingsFromJson(Map<String, dynamic> json) =>
     _EncryptionSettings(
       algorithm: json['algorithm'] as String? ?? 'x25519-xsalsa20-poly1305',
-      keyRotationInterval: (json['keyRotationInterval'] as num?)?.toInt() ??
-          30 * 24 * 60 * 60 * 1000,
-      lastKeyRotation: DateTime.parse(json['lastKeyRotation'] as String),
+      keyRotationInterval:
+          (json['keyRotationInterval'] as num?)?.toInt() ?? 2592000000,
+      lastKeyRotation: const Iso8601DateTimeConverter()
+          .fromJson(json['lastKeyRotation'] as String),
     );
 
 Map<String, dynamic> _$EncryptionSettingsToJson(_EncryptionSettings instance) =>
     <String, dynamic>{
       'algorithm': instance.algorithm,
       'keyRotationInterval': instance.keyRotationInterval,
-      'lastKeyRotation': instance.lastKeyRotation.toIso8601String(),
+      'lastKeyRotation':
+          const Iso8601DateTimeConverter().toJson(instance.lastKeyRotation),
     };

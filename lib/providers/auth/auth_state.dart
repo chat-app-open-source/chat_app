@@ -10,6 +10,7 @@ abstract class AuthState with _$AuthState {
     User? user,
     String? accessToken,
     String? refreshToken,
+    String? sessionId,
     @Default(false) bool isLoading,
     @Default(true) bool isInitializing,
     @Default(false) bool isAuthenticated,
@@ -21,4 +22,5 @@ abstract class AuthState with _$AuthState {
 
   bool get hasTokens => accessToken != null && refreshToken != null;
   bool get canRefresh => refreshToken != null && hasInternet;
+  bool get hasSession => sessionId != null;
 }

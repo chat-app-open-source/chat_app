@@ -11,7 +11,7 @@ abstract class SignupRequest with _$SignupRequest {
     required String email,
     required String password,
     required String username,
-    String? phoneNumber,
+    @Default('') String phoneNumber,
     required DateTime dateOfBirth,
     required String gender,
     @Default('en') String language,

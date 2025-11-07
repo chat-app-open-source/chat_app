@@ -23,6 +23,7 @@ abstract class LoginResponseData with _$LoginResponseData {
   const factory LoginResponseData({
     required LoginUser user,
     required LoginTokens tokens,
+    required String sessionId,
   }) = _LoginResponseData;
 
   factory LoginResponseData.fromJson(Map<String, dynamic> json) =>

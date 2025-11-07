@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 import '../../../core/theme/theme.dart';
-import '../../../core/utils/validations.dart';
+import '../../../core/utils/utils.dart';
 import '../../../i18n/strings.g.dart';
 import '../../../providers/providers.dart';
 import '../../routes/routes.dart';
@@ -61,6 +61,7 @@ class SignInScreen extends HookConsumerWidget {
     useEffect(() {
       if (authState.error != null && context.mounted) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
+          logger.e('Error: ${authState.error}');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
                 content: Text(authState.error!),
@@ -134,7 +135,8 @@ class SignInScreen extends HookConsumerWidget {
                         CustomPasswordFormField(
                           labelText: t.login.password,
                           hintText: '••••••••',
-                          validator: (v) => Validations.validatePassword(v, t),
+                          validator: (v) =>
+                              Validations.validateLoginPassword(v, t),
                           controller: passCtrl,
                         ),
                       ],

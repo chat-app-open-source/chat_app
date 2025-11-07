@@ -8,3 +8,4 @@ export 'user/notification_settings.dart';
 export 'user/privacy_settings.dart';
 export 'user/security_settings.dart';
 export 'user/user.dart';
+export 'user/user_response.dart';

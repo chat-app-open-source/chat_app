@@ -1,20 +1,25 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../models/models.dart';
+import '../models/user/device_token.dart';
 
 class UserDeviceTokenConverter
-    implements JsonConverter<List<DeviceToken>, List<dynamic>> {
+    implements JsonConverter<List<DeviceToken>, Object?> {
   const UserDeviceTokenConverter();
 
   @override
-  List<DeviceToken> fromJson(List<dynamic> data) {
+  List<DeviceToken> fromJson(Object? data) {
+    if (data == null || data is! List) {
+      return <DeviceToken>[];
+    }
+
     return data
-        .map((json) => DeviceToken.fromJson(json as Map<String, dynamic>))
+        .whereType<Map<String, dynamic>>()
+        .map((json) => DeviceToken.fromJson(json))
         .toList();
   }
 
   @override
-  List<dynamic> toJson(List<DeviceToken> object) {
+  List<Map<String, dynamic>> toJson(List<DeviceToken> object) {
     return object.map((token) => token.toJson()).toList();
   }
 }

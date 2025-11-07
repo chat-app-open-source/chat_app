@@ -6,7 +6,8 @@
     "quickActions": "Quick Actions",
     "newChat": "New Chat",
     "search": "Search",
-    "settings": "Settings"
+    "settings": "Settings",
+    "userInfo": "User Information"
   },
   "login": {
     "btnName": "Sign In",
@@ -119,7 +120,11 @@
     "verify": "Verify",
     "logout": "Logout",
     "logoutConfirm": "Are you sure you want to logout?",
-    "logoutSuccess": "Logged out successfully"
+    "logoutSuccess": "Logged out successfully",
+    "email": "Email",
+    "username": "Username",
+    "memberSince": "Member Since",
+    "lastSeen": "Last Seen"
   },
   "otp": {
     "title": "Verify Your Email",

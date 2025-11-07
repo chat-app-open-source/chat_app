@@ -20,7 +20,7 @@ mixin _$SignupRequest {
   String get email;
   String get password;
   String get username;
-  String? get phoneNumber;
+  String get phoneNumber;
   DateTime get dateOfBirth;
   String get gender;
   String get language;
@@ -84,7 +84,7 @@ abstract mixin class $SignupRequestCopyWith<$Res> {
       String email,
       String password,
       String username,
-      String? phoneNumber,
+      String phoneNumber,
       DateTime dateOfBirth,
       String gender,
       String language,
@@ -109,7 +109,7 @@ class _$SignupRequestCopyWithImpl<$Res>
     Object? email = null,
     Object? password = null,
     Object? username = null,
-    Object? phoneNumber = freezed,
+    Object? phoneNumber = null,
     Object? dateOfBirth = null,
     Object? gender = null,
     Object? language = null,
@@ -136,10 +136,10 @@ class _$SignupRequestCopyWithImpl<$Res>
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
               as String,
-      phoneNumber: freezed == phoneNumber
+      phoneNumber: null == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       dateOfBirth: null == dateOfBirth
           ? _self.dateOfBirth
           : dateOfBirth // ignore: cast_nullable_to_non_nullable
@@ -169,7 +169,7 @@ class _SignupRequest implements SignupRequest {
       required this.email,
       required this.password,
       required this.username,
-      this.phoneNumber,
+      this.phoneNumber = '',
       required this.dateOfBirth,
       required this.gender,
       this.language = 'en',
@@ -188,7 +188,8 @@ class _SignupRequest implements SignupRequest {
   @override
   final String username;
   @override
-  final String? phoneNumber;
+  @JsonKey()
+  final String phoneNumber;
   @override
   final DateTime dateOfBirth;
   @override
@@ -264,7 +265,7 @@ abstract mixin class _$SignupRequestCopyWith<$Res>
       String email,
       String password,
       String username,
-      String? phoneNumber,
+      String phoneNumber,
       DateTime dateOfBirth,
       String gender,
       String language,
@@ -289,7 +290,7 @@ class __$SignupRequestCopyWithImpl<$Res>
     Object? email = null,
     Object? password = null,
     Object? username = null,
-    Object? phoneNumber = freezed,
+    Object? phoneNumber = null,
     Object? dateOfBirth = null,
     Object? gender = null,
     Object? language = null,
@@ -316,10 +317,10 @@ class __$SignupRequestCopyWithImpl<$Res>
           ? _self.username
           : username // ignore: cast_nullable_to_non_nullable
               as String,
-      phoneNumber: freezed == phoneNumber
+      phoneNumber: null == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as String,
       dateOfBirth: null == dateOfBirth
           ? _self.dateOfBirth
           : dateOfBirth // ignore: cast_nullable_to_non_nullable

@@ -53,12 +53,13 @@ class DeviceTokenAdapter extends TypeAdapter<DeviceToken> {
 _DeviceToken _$DeviceTokenFromJson(Map<String, dynamic> json) => _DeviceToken(
       token: json['token'] as String,
       platform: json['platform'] as String,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: const Iso8601DateTimeConverter()
+          .fromJson(json['createdAt'] as String),
     );
 
 Map<String, dynamic> _$DeviceTokenToJson(_DeviceToken instance) =>
     <String, dynamic>{
       'token': instance.token,
       'platform': instance.platform,
-      'createdAt': instance.createdAt.toIso8601String(),
+      'createdAt': const Iso8601DateTimeConverter().toJson(instance.createdAt),
     };

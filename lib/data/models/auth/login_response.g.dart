@@ -30,12 +30,14 @@ _LoginResponseData _$LoginResponseDataFromJson(Map<String, dynamic> json) =>
     _LoginResponseData(
       user: LoginUser.fromJson(json['user'] as Map<String, dynamic>),
       tokens: LoginTokens.fromJson(json['tokens'] as Map<String, dynamic>),
+      sessionId: json['sessionId'] as String,
     );
 
 Map<String, dynamic> _$LoginResponseDataToJson(_LoginResponseData instance) =>
     <String, dynamic>{
       'user': instance.user,
       'tokens': instance.tokens,
+      'sessionId': instance.sessionId,
     };
 
 _LoginUser _$LoginUserFromJson(Map<String, dynamic> json) => _LoginUser(

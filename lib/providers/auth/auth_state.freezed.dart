@@ -18,6 +18,7 @@ mixin _$AuthState {
   User? get user;
   String? get accessToken;
   String? get refreshToken;
+  String? get sessionId;
   bool get isLoading;
   bool get isInitializing;
   bool get isAuthenticated;
@@ -41,6 +42,8 @@ mixin _$AuthState {
                 other.accessToken == accessToken) &&
             (identical(other.refreshToken, refreshToken) ||
                 other.refreshToken == refreshToken) &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId) &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
             (identical(other.isInitializing, isInitializing) ||
@@ -53,12 +56,21 @@ mixin _$AuthState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, accessToken, refreshToken,
-      isLoading, isInitializing, isAuthenticated, error, hasInternet);
+  int get hashCode => Object.hash(
+      runtimeType,
+      user,
+      accessToken,
+      refreshToken,
+      sessionId,
+      isLoading,
+      isInitializing,
+      isAuthenticated,
+      error,
+      hasInternet);
 
   @override
   String toString() {
-    return 'AuthState(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, isLoading: $isLoading, isInitializing: $isInitializing, isAuthenticated: $isAuthenticated, error: $error, hasInternet: $hasInternet)';
+    return 'AuthState(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, sessionId: $sessionId, isLoading: $isLoading, isInitializing: $isInitializing, isAuthenticated: $isAuthenticated, error: $error, hasInternet: $hasInternet)';
   }
 }
 
@@ -71,6 +83,7 @@ abstract mixin class $AuthStateCopyWith<$Res> {
       {User? user,
       String? accessToken,
       String? refreshToken,
+      String? sessionId,
       bool isLoading,
       bool isInitializing,
       bool isAuthenticated,
@@ -95,6 +108,7 @@ class _$AuthStateCopyWithImpl<$Res> implements $AuthStateCopyWith<$Res> {
     Object? user = freezed,
     Object? accessToken = freezed,
     Object? refreshToken = freezed,
+    Object? sessionId = freezed,
     Object? isLoading = null,
     Object? isInitializing = null,
     Object? isAuthenticated = null,
@@ -113,6 +127,10 @@ class _$AuthStateCopyWithImpl<$Res> implements $AuthStateCopyWith<$Res> {
       refreshToken: freezed == refreshToken
           ? _self.refreshToken
           : refreshToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      sessionId: freezed == sessionId
+          ? _self.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
               as String?,
       isLoading: null == isLoading
           ? _self.isLoading
@@ -159,6 +177,7 @@ class _AuthState extends AuthState {
       {this.user,
       this.accessToken,
       this.refreshToken,
+      this.sessionId,
       this.isLoading = false,
       this.isInitializing = true,
       this.isAuthenticated = false,
@@ -172,6 +191,8 @@ class _AuthState extends AuthState {
   final String? accessToken;
   @override
   final String? refreshToken;
+  @override
+  final String? sessionId;
   @override
   @JsonKey()
   final bool isLoading;
@@ -205,6 +226,8 @@ class _AuthState extends AuthState {
                 other.accessToken == accessToken) &&
             (identical(other.refreshToken, refreshToken) ||
                 other.refreshToken == refreshToken) &&
+            (identical(other.sessionId, sessionId) ||
+                other.sessionId == sessionId) &&
             (identical(other.isLoading, isLoading) ||
                 other.isLoading == isLoading) &&
             (identical(other.isInitializing, isInitializing) ||
@@ -217,12 +240,21 @@ class _AuthState extends AuthState {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, user, accessToken, refreshToken,
-      isLoading, isInitializing, isAuthenticated, error, hasInternet);
+  int get hashCode => Object.hash(
+      runtimeType,
+      user,
+      accessToken,
+      refreshToken,
+      sessionId,
+      isLoading,
+      isInitializing,
+      isAuthenticated,
+      error,
+      hasInternet);
 
   @override
   String toString() {
-    return 'AuthState(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, isLoading: $isLoading, isInitializing: $isInitializing, isAuthenticated: $isAuthenticated, error: $error, hasInternet: $hasInternet)';
+    return 'AuthState(user: $user, accessToken: $accessToken, refreshToken: $refreshToken, sessionId: $sessionId, isLoading: $isLoading, isInitializing: $isInitializing, isAuthenticated: $isAuthenticated, error: $error, hasInternet: $hasInternet)';
   }
 }
 
@@ -238,6 +270,7 @@ abstract mixin class _$AuthStateCopyWith<$Res>
       {User? user,
       String? accessToken,
       String? refreshToken,
+      String? sessionId,
       bool isLoading,
       bool isInitializing,
       bool isAuthenticated,
@@ -263,6 +296,7 @@ class __$AuthStateCopyWithImpl<$Res> implements _$AuthStateCopyWith<$Res> {
     Object? user = freezed,
     Object? accessToken = freezed,
     Object? refreshToken = freezed,
+    Object? sessionId = freezed,
     Object? isLoading = null,
     Object? isInitializing = null,
     Object? isAuthenticated = null,
@@ -281,6 +315,10 @@ class __$AuthStateCopyWithImpl<$Res> implements _$AuthStateCopyWith<$Res> {
       refreshToken: freezed == refreshToken
           ? _self.refreshToken
           : refreshToken // ignore: cast_nullable_to_non_nullable
+              as String?,
+      sessionId: freezed == sessionId
+          ? _self.sessionId
+          : sessionId // ignore: cast_nullable_to_non_nullable
               as String?,
       isLoading: null == isLoading
           ? _self.isLoading

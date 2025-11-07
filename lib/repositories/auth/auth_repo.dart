@@ -1,10 +1,15 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../core/utils/utils.dart';
-import '../../data/models/models.dart';
+import '../../../../core/network/dio_client.dart';
+import '../../../../core/storage/hive_service.dart';
+import '../../../data/models/models.dart';
+import '../../config/api_endpoint.dart';
+import '../../providers/providers.dart';
 
 part 'auth_repo.g.dart';
 
@@ -15,394 +20,191 @@ abstract class BaseAuthRepository {
   Future<LoginResponse> login(LoginRequest request);
   Future<void> logout();
   Future<LoginTokens> refreshToken(String refreshToken);
-  Future<User> getCurrentUser();
   Future<bool> checkEmailExists(String email);
   Future<bool> checkUsernameExists(String username);
 }
 
 @Riverpod(keepAlive: true)
-AuthRepository authRepository(Ref ref) {
-  return AuthRepository();
-}
+AuthRepository authRepository(Ref ref) => AuthRepository(ref);
 
 class AuthRepository implements BaseAuthRepository {
-  // Mock data storage
-  final Map<String, dynamic> _mockUsers = {};
-  final Map<String, String> _mockOTPs = {};
+  final Ref _ref;
+  final HiveService _hive;
 
-  // Helper method to handle different types of errors
+  AuthRepository(this._ref) : _hive = _ref.read(hiveServiceProvider);
+
   Never _handleError(dynamic error, String operation) {
-    if (error is SocketException) {
-      throw NetworkError.noInternet();
-    } else if (error is HttpException) {
-      throw NetworkError.serverError('HTTP error: ${error.message}');
-    } else if (error is APIErrorResponse) {
-      throw error;
-    } else {
-      throw APIErrorResponse(
-        status: 'error',
-        statusCode: 500,
-        message: '$operation failed: ${error.toString()}',
-        details: null,
-        meta: {},
-        timestamp: DateTime.now().toIso8601String(),
-      );
+    if (error is SocketException) throw NetworkError.noInternet();
+    if (error is HttpException) throw NetworkError.serverError(error.message);
+    if (error is APIErrorResponse) throw error;
+    if (error is DioException && error.response != null) {
+      final data = error.response!.data;
+      if (data is Map<String, dynamic>) {
+        throw APIErrorResponse.fromJson(data);
+      }
     }
+    throw APIErrorResponse(
+      status: 'error',
+      statusCode: 500,
+      message: '$operation failed',
+      details: null,
+      meta: {},
+      timestamp: DateTime.now().toIso8601String(),
+    );
   }
 
   @override
   Future<SignupResponse> signUp(SignupRequest request) async {
-    try {
-      await Future.delayed(const Duration(seconds: 2));
-
-      // Mock validation - check if email already exists
-      if (_mockUsers.containsKey(request.email)) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 400,
-          message: 'Email already exists',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Mock validation - check if username already exists
-      final existingUser = _mockUsers.values.firstWhere(
-        (user) => user['username'] == request.username,
-        orElse: () => null,
-      );
-      if (existingUser != null) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 400,
-          message: 'Username already exists',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Generate mock user ID
-      final userId = _generateMockId();
-
-      // Store mock user data
-      _mockUsers[request.email] = {
-        'id': userId,
-        'email': request.email,
-        'username': request.username,
-        'firstName': request.firstName,
-        'lastName': request.lastName,
-        'phoneNumber': request.phoneNumber,
-        'dateOfBirth': request.dateOfBirth,
-        'gender': request.gender,
-        'language': request.language,
-        'country': request.country,
-        'password': request.password, // In real app, this should be hashed
-        'isVerified': false,
-      };
-
-      // Generate and store mock OTP
-      final mockOTP = '123456'; // Fixed OTP for testing
-      _mockOTPs[request.email] = mockOTP;
-
-      logger.i('Mock OTP for ${request.email}: $mockOTP'); // For testing
-
-      return SignupResponse(
-        status: 'success',
-        statusCode: 201,
-        message:
-            'User registered successfully. Please check your email for verification.',
-        data: SignupResponseData(
-          user: SignupUser(
-            id: userId,
-            email: request.email,
-            username: request.username,
-          ),
-          otpSent: true,
-        ),
-        meta: {},
-        timestamp: DateTime.now().toIso8601String(),
-      );
-    } catch (error) {
-      _handleError(error, 'Signup');
-    }
+    final res = await _ref
+        .read(dioClientProvider)
+        .dio
+        .post(ApiEndpoints.register, data: request.toJson());
+    final response = SignupResponse.fromJson(res.data);
+    await _cacheUserFromSignup(response, request);
+    return response;
   }
 
   @override
   Future<OTPResponse> verifyOTP(OTPRequest request) async {
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-
-      // Check if user exists
-      if (!_mockUsers.containsKey(request.email)) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 404,
-          message: 'User not found',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Check OTP
-      final storedOTP = _mockOTPs[request.email];
-      if (storedOTP != request.otp) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 400,
-          message: 'Invalid OTP',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Mark user as verified
-      _mockUsers[request.email]?['isVerified'] = true;
-
-      // Remove OTP after successful verification
-      _mockOTPs.remove(request.email);
-
-      final userData = _mockUsers[request.email]!;
-
-      return OTPResponse(
-        status: 'success',
-        statusCode: 200,
-        message: 'Email verified successfully',
-        data: OTPResponseData(
-          user: OTPUser(
-            id: userData['id'],
-            email: userData['email'],
-            username: userData['username'],
-          ),
-        ),
-        meta: {},
-        timestamp: DateTime.now().toIso8601String(),
-      );
-    } catch (error) {
-      _handleError(error, 'OTP verification');
-    }
+    final res = await _ref
+        .read(dioClientProvider)
+        .dio
+        .post(ApiEndpoints.verifyEmail, data: request.toJson());
+    return OTPResponse.fromJson(res.data);
   }
 
   @override
   Future<void> resetOTP(ResendOTPRequest request) async {
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-
-      // Check if user exists
-      if (!_mockUsers.containsKey(request.email)) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 404,
-          message: 'User not found',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Generate new mock OTP
-      final newOTP = '654321'; // New fixed OTP for testing
-      _mockOTPs[request.email] = newOTP;
-
-      logger.i('New Mock OTP for ${request.email}: $newOTP'); // For testing
-    } catch (error) {
-      _handleError(error, 'Resend OTP');
-    }
+    await _ref
+        .read(dioClientProvider)
+        .dio
+        .post(ApiEndpoints.resendOTP, data: request.toJson());
   }
 
   @override
   Future<LoginResponse> login(LoginRequest request) async {
     try {
-      await Future.delayed(const Duration(seconds: 1));
+      final res = await _ref
+          .read(dioClientProvider)
+          .dio
+          .post(ApiEndpoints.login, data: request.toJson());
+      final response = LoginResponse.fromJson(res.data);
 
-      // Check if user exists
-      if (!_mockUsers.containsKey(request.email)) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 404,
-          message: 'User not found',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
+      // CRITICAL FIX: Only save tokens to secure storage, NOT to Hive
+      // Hive might have sync delays, but secure storage is immediate
+      await _saveTokensToSecureStorage(
+        response.data.tokens,
+        response.data.sessionId,
+      );
 
-      final userData = _mockUsers[request.email]!;
+      return response;
+    } on SocketException {
+      return await _handleOfflineLogin(request);
+    } catch (e) {
+      _handleError(e, 'Login');
+    }
+  }
 
-      // Check password
-      if (userData['password'] != request.password) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 401,
-          message: 'Invalid password',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
+  // Save only tokens and sessionId to secure storage (immediate)
+  Future<void> _saveTokensToSecureStorage(
+      LoginTokens tokens, String sessionId) async {
+    final storage = _ref.read(secureStorageProvider);
+    await Future.wait([
+      storage.write(key: 'accessToken', value: tokens.accessToken),
+      storage.write(key: 'refreshToken', value: tokens.refreshToken),
+      storage.write(key: 'sessionId', value: sessionId),
+    ]);
+  }
 
-      // Check if user is verified
-      if (userData['isVerified'] != true) {
-        throw APIErrorResponse(
-          status: 'error',
-          statusCode: 403,
-          message: 'Please verify your email first',
-          details: null,
-          meta: {},
-          timestamp: DateTime.now().toIso8601String(),
-        );
-      }
-
-      // Generate mock tokens
-      final mockTokens = _generateMockTokens(userData['id']);
-
+  Future<LoginResponse> _handleOfflineLogin(LoginRequest request) async {
+    final cached = await _hive.getUserByEmail(request.email);
+    if (cached != null) {
       return LoginResponse(
         status: 'success',
         statusCode: 200,
-        message: 'Login successful',
+        message: 'Offline login',
         data: LoginResponseData(
           user: LoginUser(
-            id: userData['id'],
-            email: userData['email'],
-            username: userData['username'],
-          ),
-          tokens: mockTokens,
+              id: cached.id, email: cached.email, username: cached.username),
+          tokens: LoginTokens(accessToken: 'offline', refreshToken: 'offline'),
+          sessionId: 'offline',
         ),
         meta: {},
         timestamp: DateTime.now().toIso8601String(),
       );
-    } catch (error) {
-      _handleError(error, 'Login');
     }
+    throw NetworkError.noInternet();
   }
 
   @override
   Future<void> logout() async {
     try {
-      await Future.delayed(const Duration(milliseconds: 500));
-      // Mock logout - no action needed
-    } catch (error) {
-      _handleError(error, 'Logout');
-    }
+      final auth = _ref.read(authNotifierProvider);
+      if (auth.isAuthenticated) {
+        await _ref.read(dioClientProvider).dio.post(ApiEndpoints.logout);
+      }
+    } catch (_) {}
+    await _performLocalLogout();
+  }
+
+  Future<void> _performLocalLogout() async {
+    final storage = _ref.read(secureStorageProvider);
+    await Future.wait([
+      storage.delete(key: 'accessToken'),
+      storage.delete(key: 'refreshToken'),
+      storage.delete(key: 'sessionId'),
+      _hive.auth.clear(),
+      _hive.syncQueue.clear(),
+      _ref.read(dioClientProvider).clearCache(),
+    ]);
   }
 
   @override
-  Future<LoginTokens> refreshToken(String refreshToken) async {
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-
-      // Mock token refresh
-      return _generateMockTokens('mock_user_id');
-    } catch (error) {
-      _handleError(error, 'Token refresh');
-    }
-  }
-
-  @override
-  Future<User> getCurrentUser() async {
-    try {
-      await Future.delayed(const Duration(seconds: 1));
-
-      // Return mock user data
-      return User(
-        id: 'mock_user_id',
-        email: 'devidol.mm@gmail.com',
-        username: 'testuser',
-        firstName: 'Test',
-        lastName: 'User',
-        phoneNumber: '+959123456789',
-        dateOfBirth: DateTime(1990, 1, 1),
-        profilePicture: null,
-        coverPhoto: null,
-        bio: 'This is a mock user for testing',
-        status: 'online',
-        lastSeen: DateTime.now(),
-        isVerified: true,
-        verificationToken: null,
-        resetPasswordToken: null,
-        resetPasswordExpires: null,
-        oauthProvider: null,
-        oauthId: null,
-        gender: 'male',
-        language: 'en',
-        country: 'US',
-        privacySettings: PrivacySettings(),
-        notificationSettings: NotificationSettings(),
-        securitySettings: SecuritySettings(),
-        deviceTokens: [
-          DeviceToken(
-            token: 'mock_device_token_1',
-            platform: 'android',
-            createdAt: DateTime.now(),
-          ),
-        ],
-        subscribedTopics: [],
-        contacts: [],
-        blockedUsers: [],
-        groups: [],
-        callHistory: [],
-        createdAt: DateTime.now().subtract(const Duration(days: 30)),
-        updatedAt: DateTime.now(),
-        isLocked: false,
-        lockUntil: null,
-        lockReason: null,
-        lockCount: 0,
-        twoFactorEnabled: false,
-        twoFactorSecret: null,
-        twoFactorBackupCodes: [],
-        credentials: [],
-        activeSessions: [
-          ActiveSession(
-            sessionId: 'mock_session_1',
-            deviceType: 'mobile',
-            userAgent: 'Flutter App',
-            ipAddress: '192.168.1.1',
-            lastActivity: DateTime.now(),
-            createdAt: DateTime.now().subtract(const Duration(hours: 1)),
-          ),
-        ],
-        publicKey: null,
-        privateKeyEncrypted: null,
-        keySalt: null,
-        encryptionSettings: EncryptionSettings(lastKeyRotation: DateTime.now()),
-      );
-    } catch (error) {
-      _handleError(error, 'Get current user');
-    }
+  Future<LoginTokens> refreshToken(String token) async {
+    final res = await _ref
+        .read(dioClientProvider)
+        .dio
+        .post(ApiEndpoints.refreshToken, data: {'refreshToken': token});
+    return LoginTokens.fromJson(res.data['data']);
   }
 
   @override
   Future<bool> checkEmailExists(String email) async {
-    try {
-      await Future.delayed(const Duration(milliseconds: 500));
-      return _mockUsers.containsKey(email);
-    } catch (error) {
-      _handleError(error, 'Check email exists');
-    }
+    final res = await _ref.read(dioClientProvider).dio.post(
+        '${ApiEndpoints.baseUrl}/auth/check-email',
+        data: {'email': email});
+    return res.data['data']['exists'] == true;
   }
 
   @override
   Future<bool> checkUsernameExists(String username) async {
-    try {
-      await Future.delayed(const Duration(milliseconds: 500));
-      return _mockUsers.values.any((user) => user['username'] == username);
-    } catch (error) {
-      _handleError(error, 'Check username exists');
-    }
+    final res = await _ref.read(dioClientProvider).dio.post(
+        '${ApiEndpoints.baseUrl}/auth/check-username',
+        data: {'username': username});
+    return res.data['data']['exists'] == true;
   }
 
-  // Helper methods for mock data generation
-  String _generateMockId() {
-    return 'mock_${DateTime.now().millisecondsSinceEpoch}';
-  }
-
-  LoginTokens _generateMockTokens(String userId) {
-    return LoginTokens(
-      accessToken: 'mock_access_token_$userId',
-      refreshToken: 'mock_refresh_token_$userId',
+  Future<void> _cacheUserFromSignup(
+      SignupResponse res, SignupRequest req) async {
+    final user = User(
+      id: res.data.user.id,
+      email: res.data.user.email,
+      username: res.data.user.username,
+      firstName: req.firstName,
+      lastName: req.lastName,
+      phoneNumber: req.phoneNumber,
+      dateOfBirth: req.dateOfBirth,
+      gender: req.gender,
+      language: req.language,
+      country: req.country,
+      lastSeen: DateTime.now(),
+      createdAt: DateTime.now(),
+      updatedAt: DateTime.now(),
+      privacySettings: const PrivacySettings(),
+      notificationSettings: NotificationSettings(),
+      securitySettings: const SecuritySettings(),
+      encryptionSettings: EncryptionSettings(lastKeyRotation: DateTime.now()),
     );
+    await _hive.saveUser(user);
   }
 }

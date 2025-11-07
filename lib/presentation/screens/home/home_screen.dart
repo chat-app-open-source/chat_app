@@ -28,11 +28,23 @@ class HomeScreen extends HookConsumerWidget {
 
     final authState = ref.watch(authNotifierProvider);
     final authNotifier = ref.read(authNotifierProvider.notifier);
+    final userState = ref.watch(userNotifierProvider);
+    final userNotifier = ref.read(userNotifierProvider.notifier);
 
     final scrollController = useScrollController();
     final isScrolled = useState(false);
     final sigmaValue = useState(1.0);
     final bottomSheetHeight = useState(screenHeight * 0.75);
+
+    // Use Future.microtask to avoid modifying provider during build
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (authState.isAuthenticated && userState.user == null) {
+          userNotifier.loadCurrentUser();
+        }
+      });
+      return null;
+    }, [authState.isAuthenticated, userState.user]);
 
     // Simple logout handler
     void handleLogout() async {
@@ -58,6 +70,14 @@ class HomeScreen extends HookConsumerWidget {
 
       await authNotifier.logout();
     }
+
+    // Get user display data directly from state
+    final displayName = userState.displayName;
+    final fullName = userState.fullName;
+    final username = userState.username;
+    final email = userState.email;
+    final profilePicture = userState.profilePicture;
+    final bio = userState.bio;
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
@@ -86,14 +106,13 @@ class HomeScreen extends HookConsumerWidget {
                 children: [
                   SizedBox(height: 20 * scale),
                   CustomSliverHeader(
-                    subtitle:
-                        t.welcome(name: authState.user?.username ?? 'User'),
+                    subtitle: t.welcome(name: displayName),
                     scrollController: scrollController,
                     isScrolledNotifier: isScrolled,
                   ),
                   SizedBox(height: 40 * scale),
 
-                  // Welcome Card
+                  // Welcome Card with real user data
                   Card(
                     elevation: 8,
                     shape: RoundedRectangleBorder(
@@ -113,24 +132,69 @@ class HomeScreen extends HookConsumerWidget {
                       ),
                       child: Column(
                         children: [
-                          Icon(Icons.celebration_rounded,
-                              size: 64 * scale, color: AppColors.primary),
+                          // Profile picture or default icon
+                          if (profilePicture != null &&
+                              profilePicture.isNotEmpty)
+                            CircleAvatar(
+                              radius: 32 * scale,
+                              backgroundImage: NetworkImage(profilePicture),
+                            )
+                          else
+                            Icon(Icons.person_rounded,
+                                size: 64 * scale, color: AppColors.primary),
+
                           SizedBox(height: 16 * scale),
+
                           Text(
-                            t.welcome(
-                                name: authState.user?.firstName ?? 'User'),
+                            t.welcome(name: displayName),
                             style: TextStyle(
                                 fontSize: 24 * scale,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.primary),
                             textAlign: TextAlign.center,
                           ),
-                          SizedBox(height: 8 * scale),
-                          Text(t.home.welcomeMessage,
+
+                          if (fullName.isNotEmpty) ...[
+                            SizedBox(height: 4 * scale),
+                            Text(
+                              fullName,
                               style: TextStyle(
                                   fontSize: 16 * scale,
                                   color: AppColors.secondary),
-                              textAlign: TextAlign.center),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+
+                          if (username.isNotEmpty) ...[
+                            SizedBox(height: 4 * scale),
+                            Text(
+                              username,
+                              style: TextStyle(
+                                  fontSize: 14 * scale,
+                                  color: AppColors.secondary.withOpacity(0.7)),
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+
+                          if (bio != null && bio.isNotEmpty) ...[
+                            SizedBox(height: 12 * scale),
+                            Text(
+                              bio,
+                              style: TextStyle(
+                                  fontSize: 14 * scale,
+                                  color: AppColors.secondary),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ] else ...[
+                            SizedBox(height: 8 * scale),
+                            Text(t.home.welcomeMessage,
+                                style: TextStyle(
+                                    fontSize: 16 * scale,
+                                    color: AppColors.secondary),
+                                textAlign: TextAlign.center),
+                          ],
                         ],
                       ),
                     ),
@@ -161,6 +225,81 @@ class HomeScreen extends HookConsumerWidget {
                     ],
                   ),
 
+                  // User info section
+                  if (userState.user != null) ...[
+                    SizedBox(height: 40 * scale),
+                    Text(t.home.userInfo,
+                        style: TextStyle(
+                            fontSize: 18 * scale, fontWeight: FontWeight.w600)),
+                    SizedBox(height: 16 * scale),
+                    Card(
+                      child: Padding(
+                        padding: EdgeInsets.all(16 * scale),
+                        child: Column(
+                          children: [
+                            _infoRow(context, Icons.email_rounded,
+                                t.common.email, email),
+                            _infoRow(context, Icons.person_rounded,
+                                t.common.username, username),
+                            _infoRow(
+                                context,
+                                Icons.calendar_today_rounded,
+                                t.common.memberSince,
+                                _formatDate(userState.user!.createdAt)),
+                            _infoRow(
+                                context,
+                                Icons.visibility_rounded,
+                                t.common.lastSeen,
+                                _formatDate(userState.user!.lastSeen)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+
+                  // Loading state
+                  if (userState.isLoading) ...[
+                    SizedBox(height: 40 * scale),
+                    Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ],
+
+                  // Error state
+                  if (userState.error != null) ...[
+                    SizedBox(height: 40 * scale),
+                    Container(
+                      padding: EdgeInsets.all(16 * scale),
+                      decoration: BoxDecoration(
+                        color: AppColors.error.withOpacity(0.1),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(Icons.error_outline, color: AppColors.error),
+                          SizedBox(width: 12 * scale),
+                          Expanded(
+                            child: Text(
+                              userState.error!,
+                              style: TextStyle(
+                                fontSize: 14 * scale,
+                                color: AppColors.error,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            icon: Icon(Icons.close, size: 20 * scale),
+                            onPressed: () => ref
+                                .read(userNotifierProvider.notifier)
+                                .clearError(),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+
                   SizedBox(height: 40 * scale),
                 ],
               ),
@@ -169,6 +308,10 @@ class HomeScreen extends HookConsumerWidget {
         ],
       ),
     );
+  }
+
+  String _formatDate(DateTime date) {
+    return '${date.day}/${date.month}/${date.year}';
   }
 
   Widget _actionButton(
@@ -204,6 +347,35 @@ class HomeScreen extends HookConsumerWidget {
                 overflow: TextOverflow.ellipsis),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _infoRow(
+      BuildContext context, IconData icon, String label, String value) {
+    final scale = AppTheme.getScaleFactor(context);
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: 8 * scale),
+      child: Row(
+        children: [
+          Icon(icon, size: 20 * scale, color: AppColors.primary),
+          SizedBox(width: 12 * scale),
+          Expanded(
+            flex: 2,
+            child: Text(label,
+                style: TextStyle(
+                    fontSize: 14 * scale,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.secondary)),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(value,
+                style:
+                    TextStyle(fontSize: 14 * scale, color: AppColors.secondary),
+                textAlign: TextAlign.right),
+          ),
+        ],
       ),
     );
   }

@@ -136,7 +136,7 @@ class _$PrivacySettingsCopyWithImpl<$Res>
 @JsonSerializable()
 @HiveField(0)
 class _PrivacySettings implements PrivacySettings {
-  _PrivacySettings(
+  const _PrivacySettings(
       {@HiveField(1) this.lastSeen = 'everyone',
       @HiveField(2) this.profilePhoto = 'everyone',
       @HiveField(3) this.status = 'everyone',

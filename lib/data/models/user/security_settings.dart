@@ -8,7 +8,7 @@ part 'security_settings.g.dart';
 @HiveType(typeId: 3)
 abstract class SecuritySettings with _$SecuritySettings {
   @HiveField(0)
-  factory SecuritySettings({
+  const factory SecuritySettings({
     @HiveField(1) @Default(true) bool loginAlerts,
     @HiveField(2) @Default(true) bool passwordChangeAlerts,
     @HiveField(3) @Default(true) bool newDeviceAlerts,

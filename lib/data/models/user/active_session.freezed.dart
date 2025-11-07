@@ -24,8 +24,10 @@ mixin _$ActiveSession {
   @HiveField(4)
   String get ipAddress;
   @HiveField(5)
+  @Iso8601DateTimeConverter()
   DateTime get lastActivity;
   @HiveField(6)
+  @Iso8601DateTimeConverter()
   DateTime get createdAt;
 
   /// Create a copy of ActiveSession
@@ -80,8 +82,8 @@ abstract mixin class $ActiveSessionCopyWith<$Res> {
       @HiveField(2) String deviceType,
       @HiveField(3) String userAgent,
       @HiveField(4) String ipAddress,
-      @HiveField(5) DateTime lastActivity,
-      @HiveField(6) DateTime createdAt});
+      @HiveField(5) @Iso8601DateTimeConverter() DateTime lastActivity,
+      @HiveField(6) @Iso8601DateTimeConverter() DateTime createdAt});
 }
 
 /// @nodoc
@@ -137,13 +139,13 @@ class _$ActiveSessionCopyWithImpl<$Res>
 @JsonSerializable()
 @HiveField(0)
 class _ActiveSession implements ActiveSession {
-  _ActiveSession(
+  const _ActiveSession(
       {@HiveField(1) required this.sessionId,
       @HiveField(2) required this.deviceType,
       @HiveField(3) required this.userAgent,
       @HiveField(4) required this.ipAddress,
-      @HiveField(5) required this.lastActivity,
-      @HiveField(6) required this.createdAt});
+      @HiveField(5) @Iso8601DateTimeConverter() required this.lastActivity,
+      @HiveField(6) @Iso8601DateTimeConverter() required this.createdAt});
   factory _ActiveSession.fromJson(Map<String, dynamic> json) =>
       _$ActiveSessionFromJson(json);
 
@@ -161,9 +163,11 @@ class _ActiveSession implements ActiveSession {
   final String ipAddress;
   @override
   @HiveField(5)
+  @Iso8601DateTimeConverter()
   final DateTime lastActivity;
   @override
   @HiveField(6)
+  @Iso8601DateTimeConverter()
   final DateTime createdAt;
 
   /// Create a copy of ActiveSession
@@ -224,8 +228,8 @@ abstract mixin class _$ActiveSessionCopyWith<$Res>
       @HiveField(2) String deviceType,
       @HiveField(3) String userAgent,
       @HiveField(4) String ipAddress,
-      @HiveField(5) DateTime lastActivity,
-      @HiveField(6) DateTime createdAt});
+      @HiveField(5) @Iso8601DateTimeConverter() DateTime lastActivity,
+      @HiveField(6) @Iso8601DateTimeConverter() DateTime createdAt});
 }
 
 /// @nodoc

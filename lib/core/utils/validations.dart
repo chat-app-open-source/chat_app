@@ -79,6 +79,13 @@ class Validations {
     return null;
   }
 
+  static String? validateLoginPassword(String? value, Translations t) {
+    if (value == null || value.isEmpty) {
+      return t.validation.required;
+    }
+    return null;
+  }
+
   static String? validateConfirmPassword(
     String? value,
     String? password,

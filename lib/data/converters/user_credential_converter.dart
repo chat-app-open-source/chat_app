@@ -1,20 +1,26 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import '../models/models.dart';
+import '../models/user/credential.dart';
 
 class UserCredentialConverter
-    implements JsonConverter<List<Credential>, List<dynamic>> {
+    implements JsonConverter<List<Credential>, Object?> {
   const UserCredentialConverter();
 
   @override
-  List<Credential> fromJson(List<dynamic> data) {
+  List<Credential> fromJson(Object? data) {
+    // Handle null, non-list, or invalid items
+    if (data == null || data is! List) {
+      return <Credential>[];
+    }
+
     return data
-        .map((json) => Credential.fromJson(json as Map<String, dynamic>))
+        .whereType<Map<String, dynamic>>()
+        .map((json) => Credential.fromJson(json))
         .toList();
   }
 
   @override
-  List<dynamic> toJson(List<Credential> object) {
+  List<Map<String, dynamic>> toJson(List<Credential> object) {
     return object.map((credential) => credential.toJson()).toList();
   }
 }

@@ -6,7 +6,7 @@ part of 'auth_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$authNotifierHash() => r'3acba73c6149f262f275e7c670bafcdb328dce8b';
+String _$authNotifierHash() => r'a3d4d0f10c81db2ef071907b63e3ca4464ec4304';
 
 /// See also [AuthNotifier].
 @ProviderFor(AuthNotifier)
